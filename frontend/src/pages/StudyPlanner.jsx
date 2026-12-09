@@ -64,7 +64,7 @@ const AUTH_HEADER = () => ({
     Authorization: `Bearer ${localStorage.getItem('token')}`,
 });
 // ─── Task Card ────────────────────────────────────────────────────────────────
-function TaskCard({ task, onStatusChange, compact = false }) {
+function TaskCard({ task, onStatusChange, onNavigate }) {
     const [busy, setBusy] = useState(false);
     const cfg = taskTypeConfig(task.taskType);
     const Icon = cfg.icon;
@@ -77,53 +77,69 @@ function TaskCard({ task, onStatusChange, compact = false }) {
             setBusy(false);
         }
     };
-    return (<div className={`rounded-2xl border ${task.status === 'COMPLETED'
-            ? 'bg-green-50 border-green-200'
+    return (<div className={`rounded-2xl border transition-all ${task.status === 'COMPLETED'
+            ? 'bg-green-50/70 border-green-200'
             : task.status === 'IN_PROGRESS'
-                ? 'bg-blue-50 border-blue-200'
+                ? 'bg-blue-50/70 border-blue-200'
                 : task.status === 'SKIPPED'
-                    ? 'bg-gray-50 border-gray-200 opacity-60'
-                    : 'bg-white border-sage/30'} p-3 text-xs shadow-sm`}>
-      <div className="flex items-start gap-2 mb-2">
-        <div className={`w-6 h-6 rounded-lg flex items-center justify-center shrink-0 ${cfg.cls}`}>
-          <Icon size={12}/>
+                    ? 'bg-gray-50 border-gray-200 opacity-65'
+                    : 'bg-white border-sage/30 hover:border-forest/30'} p-4 shadow-sm`}>
+      <div className="flex items-start justify-between gap-3">
+        <div className="flex items-start gap-3 min-w-0 flex-1">
+          <div className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 ${cfg.cls}`}>
+            <Icon size={17}/>
+          </div>
+          <div className="min-w-0 flex-1">
+            <div className="flex flex-wrap items-center gap-1.5 mb-1">
+              <span className="text-[11px] font-bold text-forest bg-sage/20 px-2 py-0.5 rounded-full">
+                {task.skillName}
+              </span>
+              <span className="text-[11px] font-bold text-muted uppercase tracking-wide">
+                {cfg.label}
+              </span>
+            </div>
+            <h4 className="font-bold text-forest text-sm leading-snug">{task.title}</h4>
+            {task.rationale && (<p className="text-xs text-muted mt-1 leading-relaxed">{task.rationale}</p>)}
+          </div>
         </div>
-        <p className="font-bold text-forest leading-tight line-clamp-2 flex-1">{task.title}</p>
-      </div>
-
-      {!compact && (<p className="font-semibold text-sage bg-sage/10 px-1.5 py-0.5 rounded-full mb-1.5 w-fit truncate max-w-full">
-          {task.skillName}
-        </p>)}
-
-      <div className="flex flex-wrap gap-1 mb-2">
-        <span className="flex items-center gap-0.5 text-muted font-semibold">
-          <Clock size={10}/> {task.plannedMinutes}m
-        </span>
-        <span className={`px-1.5 py-0.5 rounded-full font-bold ${priorityCls(task.priority)}`}>
+        <span className={`shrink-0 text-[10px] font-bold px-2.5 py-1 rounded-full ${priorityCls(task.priority)}`}>
           {task.priority}
         </span>
-        <span className={`px-1.5 py-0.5 rounded-full font-bold ${statusCls(task.status)}`}>
-          {task.status.replace('_', ' ')}
-        </span>
       </div>
 
-      {/* Action buttons */}
-      <div className="flex gap-1 mt-1">
-        {busy && <Loader2 size={12} className="animate-spin text-forest"/>}
-        {!busy && task.status === 'PLANNED' && (<>
-            <button onClick={() => update('IN_PROGRESS')} className="flex items-center gap-0.5 bg-forest text-cream px-2 py-1 rounded-lg font-bold hover:bg-forest-dark transition">
-              <PlayCircle size={10}/> Start
-            </button>
-            <button onClick={() => update('SKIPPED')} className="flex items-center gap-0.5 bg-gray-100 text-gray-500 px-2 py-1 rounded-lg font-bold hover:bg-gray-200 transition">
-              <SkipForward size={10}/> Skip
-            </button>
-          </>)}
-        {!busy && task.status === 'IN_PROGRESS' && (<button onClick={() => update('COMPLETED')} className="flex items-center gap-0.5 bg-green-600 text-white px-2 py-1 rounded-lg font-bold hover:bg-green-700 transition">
-            <CheckCircle2 size={10}/> Complete
-          </button>)}
-        {!busy && task.status === 'COMPLETED' && (<span className="flex items-center gap-0.5 text-green-600 font-bold">
-            <CheckCircle2 size={12}/> Done
-          </span>)}
+      <div className="flex flex-wrap items-center justify-between gap-2 mt-3 pt-3 border-t border-sage/20">
+        <div className="flex items-center gap-2 text-xs">
+          <span className="flex items-center gap-1 text-muted font-semibold">
+            <Clock size={12}/> {task.plannedMinutes} min
+          </span>
+          <span className={`px-2 py-0.5 rounded-full text-[11px] font-bold ${statusCls(task.status)}`}>
+            {task.status.replace('_', ' ')}
+          </span>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2">
+          {busy && <Loader2 size={14} className="animate-spin text-forest"/>}
+          {!busy && task.status === 'PLANNED' && (<>
+              <button onClick={() => update('IN_PROGRESS')} className="flex items-center gap-1.5 bg-forest text-cream px-3 py-1.5 rounded-xl text-xs font-bold hover:bg-forest-dark transition">
+                <PlayCircle size={13}/> Start
+              </button>
+              <button onClick={() => update('SKIPPED')} className="flex items-center gap-1.5 bg-gray-100 text-gray-600 px-3 py-1.5 rounded-xl text-xs font-bold hover:bg-gray-200 transition">
+                <SkipForward size={13}/> Skip
+              </button>
+            </>)}
+          {!busy && task.status === 'IN_PROGRESS' && (<button onClick={() => update('COMPLETED')} className="flex items-center gap-1.5 bg-green-600 text-white px-3 py-1.5 rounded-xl text-xs font-bold hover:bg-green-700 transition">
+              <CheckCircle2 size={13}/> Complete
+            </button>)}
+          {!busy && task.status === 'COMPLETED' && (<span className="flex items-center gap-1 text-green-700 text-xs font-bold">
+              <CheckCircle2 size={14}/> Completed
+            </span>)}
+          {onNavigate && task.taskType === 'ASSESS' && task.status !== 'COMPLETED' && (<button onClick={() => onNavigate('/assessment')} className="text-xs font-bold text-forest bg-cream border border-sage/40 px-2.5 py-1.5 rounded-xl hover:bg-sage/20 transition">
+              Open Quiz
+            </button>)}
+          {onNavigate && (task.taskType === 'LEARN' || task.taskType === 'REVISE') && task.status !== 'COMPLETED' && (<button onClick={() => onNavigate('/learning')} className="text-xs font-bold text-forest bg-cream border border-sage/40 px-2.5 py-1.5 rounded-xl hover:bg-sage/20 transition">
+              Open Module
+            </button>)}
+        </div>
       </div>
     </div>);
 }
@@ -219,6 +235,7 @@ export default function StudyPlanner() {
     const [error, setError] = useState(null);
     const [confirmRegen, setConfirmRegen] = useState(false);
     const [weekStart, setWeekStart] = useState(() => getWeekStart(new Date()));
+    const [selectedDayIso, setSelectedDayIso] = useState(null);
     // ── Fetch current plan ─────────────────────────────────────────────────────
     const fetchPlan = useCallback(async () => {
         setError(null);
@@ -452,16 +469,21 @@ export default function StudyPlanner() {
 
       {/* ── SECTION B: Weekly Calendar (only if plan exists) ─────────────── */}
       {plan && (<div className="space-y-4">
-          <div className="flex items-center justify-between">
-            <h2 className="text-xl font-black text-forest">Weekly Calendar</h2>
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex items-center gap-3">
+              <h2 className="text-xl font-black text-forest">Weekly Calendar</h2>
+              {selectedDayIso && (<button onClick={() => setSelectedDayIso(null)} className="text-xs font-bold text-forest bg-sage/20 px-2.5 py-1 rounded-full hover:bg-sage/30 transition">
+                  Show All Days
+                </button>)}
+            </div>
             <div className="flex items-center gap-2">
-              <button onClick={() => setWeekStart((prev) => addDays(prev, -7))} className="p-2 rounded-xl bg-white border border-sage/30 text-forest hover:bg-cream transition">
+              <button onClick={() => { setSelectedDayIso(null); setWeekStart((prev) => addDays(prev, -7)); }} className="p-2 rounded-xl bg-white border border-sage/30 text-forest hover:bg-cream transition">
                 <ChevronLeft size={18}/>
               </button>
               <span className="text-sm font-bold text-forest px-2">
                 {formatHeader(weekStart, addDays(weekStart, 6))}
               </span>
-              <button onClick={() => setWeekStart((prev) => addDays(prev, 7))} className="p-2 rounded-xl bg-white border border-sage/30 text-forest hover:bg-cream transition">
+              <button onClick={() => { setSelectedDayIso(null); setWeekStart((prev) => addDays(prev, 7)); }} className="p-2 rounded-xl bg-white border border-sage/30 text-forest hover:bg-cream transition">
                 <ChevronRight size={18}/>
               </button>
             </div>
@@ -469,59 +491,89 @@ export default function StudyPlanner() {
 
           {calendarLoading ? (<div className="flex items-center justify-center py-16">
               <Loader2 className="text-forest animate-spin" size={32}/>
-            </div>) : (<>
-              {/* Desktop: 7-col grid */}
-              <div className="hidden md:grid grid-cols-7 gap-2">
+            </div>) : (<div className="space-y-4">
+              {/* Compact 7-day selector strip */}
+              <div className="grid grid-cols-7 gap-2">
                 {weekDays.map((day, i) => {
                     const dayNum = day.getDay();
                     const isStudyDay = studyDayNums.includes(dayNum);
                     const dayTasks = tasksByDay(day);
-                    const isToday = isoDate(day) === isoDate(new Date());
-                    return (<div key={i} className={`rounded-2xl border min-h-32 p-2 ${isToday
-                            ? 'bg-forest/5 border-forest/30'
-                            : 'bg-white border-sage/30'}`}>
-                      <div className="text-center mb-2">
-                        <p className={`text-[10px] font-black uppercase tracking-wider ${isToday ? 'text-forest' : 'text-muted'}`}>
-                          {DAYS[i].slice(0, 3)}
-                        </p>
-                        <p className={`text-base font-black ${isToday ? 'text-forest' : 'text-ink'}`}>
-                          {formatDisplay(day).split(' ')[1]}
-                        </p>
-                      </div>
-                      {!isStudyDay ? (<div className="text-center py-2">
-                          <span className="text-[9px] font-bold bg-gray-100 text-gray-400 px-1.5 py-0.5 rounded-full uppercase">
-                            Rest
-                          </span>
-                        </div>) : dayTasks.length === 0 ? (<p className="text-[9px] text-muted text-center font-medium mt-2">No tasks</p>) : (<div className="space-y-1.5">
-                          {dayTasks.map((t) => (<TaskCard key={t._id} task={t} onStatusChange={handleTaskStatus}/>))}
-                        </div>)}
-                    </div>);
+                    const dayIso = isoDate(day);
+                    const isToday = dayIso === isoDate(new Date());
+                    const isSelected = selectedDayIso === dayIso;
+                    return (<button key={i} type="button" onClick={() => setSelectedDayIso(isSelected ? null : dayIso)} className={`rounded-2xl border p-2.5 text-center transition-all ${isSelected
+                            ? 'bg-forest text-cream border-forest shadow-md'
+                            : isToday
+                                ? 'bg-forest/5 border-forest/40 hover:bg-forest/10'
+                                : 'bg-white border-sage/30 hover:border-forest/30'}`}>
+                      <p className={`text-[10px] font-black uppercase tracking-wider ${isSelected ? 'text-cream/80' : isToday ? 'text-forest' : 'text-muted'}`}>
+                        {DAYS[i].slice(0, 3)}
+                      </p>
+                      <p className={`text-lg font-black my-0.5 ${isSelected ? 'text-cream' : isToday ? 'text-forest' : 'text-ink'}`}>
+                        {formatDisplay(day).split(' ')[1]}
+                      </p>
+                      {!isStudyDay ? (<span className={`inline-block text-[10px] font-bold px-2 py-0.5 rounded-full ${isSelected ? 'bg-white/20 text-cream' : 'bg-gray-100 text-gray-500'}`}>
+                          Rest
+                        </span>) : (<span className={`inline-block text-[10px] font-bold px-2 py-0.5 rounded-full ${isSelected
+                                ? 'bg-gold text-forest'
+                                : dayTasks.length > 0
+                                    ? 'bg-sage/25 text-forest'
+                                    : 'bg-cream text-muted'}`}>
+                          {dayTasks.length > 0 ? `${dayTasks.length} task${dayTasks.length > 1 ? 's' : ''}` : 'Free'}
+                        </span>)}
+                    </button>);
                 })}
               </div>
 
-              {/* Mobile: accordion per day */}
-              <div className="md:hidden space-y-3">
-                {weekDays.map((day, i) => {
-                    const dayNum = day.getDay();
-                    const isStudyDay = studyDayNums.includes(dayNum);
-                    const dayTasks = tasksByDay(day);
-                    const isToday = isoDate(day) === isoDate(new Date());
-                    return (<details key={i} open={isToday}>
-                      <summary className={`flex items-center justify-between cursor-pointer p-3 rounded-2xl border ${isToday ? 'bg-forest/5 border-forest/30' : 'bg-white border-sage/30'}`}>
-                        <span className={`font-black text-sm ${isToday ? 'text-forest' : 'text-ink'}`}>
-                          {DAYS[i]} · {formatDisplay(day)}
-                        </span>
-                        <span className="text-xs font-semibold text-muted">
-                          {isStudyDay ? `${dayTasks.length} task${dayTasks.length !== 1 ? 's' : ''}` : 'Rest'}
-                        </span>
-                      </summary>
-                      {isStudyDay && (<div className="mt-2 space-y-2 px-2">
-                          {dayTasks.length === 0 ? (<p className="text-xs text-muted font-medium pl-2">No tasks scheduled.</p>) : (dayTasks.map((t) => (<TaskCard key={t._id} task={t} onStatusChange={handleTaskStatus} compact/>)))}
-                        </div>)}
-                    </details>);
-                })}
-              </div>
-            </>)}
+              {/* Spacious Agenda Grid for Active / Selected Days */}
+              {(() => {
+                    const visibleDays = weekDays
+                        .map((day, i) => ({
+                        day,
+                        name: DAYS[i],
+                        dayIso: isoDate(day),
+                        isStudyDay: studyDayNums.includes(day.getDay()),
+                        tasks: tasksByDay(day),
+                    }))
+                        .filter((d) => (selectedDayIso ? d.dayIso === selectedDayIso : d.tasks.length > 0));
+                    if (visibleDays.length === 0) {
+                        return (<div className="bg-white rounded-3xl border border-sage/30 p-8 text-center">
+                        <p className="text-sm font-bold text-forest">
+                          {selectedDayIso ? 'No tasks scheduled for this day.' : 'No tasks scheduled for this week.'}
+                        </p>
+                        <p className="text-xs text-muted mt-1">
+                          Use the arrows above to browse other weeks or click a highlighted day pill.
+                        </p>
+                      </div>);
+                    }
+                    return (<div className={`grid grid-cols-1 ${visibleDays.length > 1 ? 'lg:grid-cols-2' : ''} gap-4`}>
+                      {visibleDays.map((d) => {
+                            const totalMin = d.tasks.reduce((acc, t) => acc + (t.plannedMinutes || 0), 0);
+                            const isToday = d.dayIso === isoDate(new Date());
+                            return (<div key={d.dayIso} className={`rounded-3xl border p-5 space-y-3 ${isToday ? 'bg-forest/[0.03] border-forest/35' : 'bg-white border-sage/30 shadow-sm'}`}>
+                            <div className="flex items-center justify-between gap-2 pb-2 border-b border-sage/20">
+                              <div className="flex items-center gap-2">
+                                <h3 className="font-black text-forest text-base">
+                                  {d.name}, {formatDisplay(d.day)}
+                                </h3>
+                                {isToday && (<span className="text-[10px] font-black uppercase bg-forest text-cream px-2 py-0.5 rounded-full">
+                                    Today
+                                  </span>)}
+                              </div>
+                              <span className="text-xs font-bold text-muted">
+                                {d.tasks.length} task{d.tasks.length !== 1 ? 's' : ''} · {totalMin} min
+                              </span>
+                            </div>
+                            {d.tasks.length === 0 ? (<p className="text-xs text-muted font-medium py-3">
+                                {!d.isStudyDay ? 'Rest day — no study tasks scheduled.' : 'No tasks scheduled for this day.'}
+                              </p>) : (<div className="space-y-3">
+                                {d.tasks.map((t) => (<TaskCard key={t._id} task={t} onStatusChange={handleTaskStatus} onNavigate={navigate}/>))}
+                              </div>)}
+                          </div>);
+                        })}
+                    </div>);
+                })()}
+            </div>)}
         </div>)}
 
       {/* ── SECTION C: Upcoming Tasks ─────────────────────────────────────── */}
