@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { BarChart3, TrendingUp, Target, Award, BrainCircuit, Video, FileCheck } from 'lucide-react';
+import { BarChart3, TrendingUp, Target, Award, BrainCircuit, Video, FileCheck, Flame, Trophy } from 'lucide-react';
 import { ResponsiveContainer, AreaChart, Area, XAxis, YAxis, Tooltip, CartesianGrid, LineChart, Line, BarChart, Bar } from 'recharts';
 import axios from 'axios';
 import { useCareerTarget } from '../context/CareerContext';
@@ -58,7 +58,7 @@ export default function CareerAnalytics() {
     const stats = analytics.stats || {};
     return (<div className="space-y-8 pb-12 animate-fade-in">
       <div className="mb-8">
-        <h1 className="text-3xl lg:text-4xl font-black text-forest tracking-tight">Career Analytics</h1>
+        <h1 className="font-display text-3xl lg:text-4xl font-extrabold text-forest tracking-tight">Career Analytics</h1>
         <p className="text-muted mt-2 text-lg">
           Tracking progress towards <strong>{target?.roleName || 'your target role'}</strong>
           {target?.companyName ? ` at ${target.companyName}` : ''}.
@@ -110,8 +110,9 @@ export default function CareerAnalytics() {
           <div className="absolute right-0 bottom-0 opacity-10 transform translate-x-4 translate-y-4">
             <BrainCircuit size={100}/>
           </div>
-          <h3 className="text-lg font-bold text-sage mb-2 relative z-10">
-            🔥 {analytics.gamification.learningStreak} Day Streak
+          <h3 className="text-lg font-bold text-sage mb-2 relative z-10 flex items-center gap-2">
+            <Flame size={18} className="text-gold"/>
+            <span className="tabular-nums">{analytics.gamification.learningStreak} Day Streak</span>
           </h3>
           <p className="text-sm font-medium leading-relaxed relative z-10">
             {readinessChange > 0
@@ -130,8 +131,8 @@ export default function CareerAnalytics() {
               {analytics.gamification.xp} XP / {analytics.gamification.level * 500} XP to Level {analytics.gamification.level + 1}
             </p>
           </div>
-          <span className="text-xs font-extrabold text-gold bg-gold/10 px-3 py-1.5 rounded-full border border-gold/30">
-            🏆 Level {analytics.gamification.level}
+          <span className="text-xs font-extrabold text-gold bg-gold/10 px-3 py-1.5 rounded-full border border-gold/30 inline-flex items-center gap-1.5 tabular-nums">
+            <Trophy size={13} className="text-gold"/> Level {analytics.gamification.level}
           </span>
         </div>
         <div className="w-full bg-sage/20 rounded-full h-3 overflow-hidden">

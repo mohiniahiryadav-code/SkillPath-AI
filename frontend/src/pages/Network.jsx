@@ -1,5 +1,6 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import axios from 'axios';
+import toast from 'react-hot-toast';
 import { useAuth } from '../context/AuthContext';
 import { Users, Send, CheckCircle, Clock, XCircle, Briefcase, MessageSquare, Search, Filter } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -14,6 +15,8 @@ export default function Network() {
     const [selectedAlumni, setSelectedAlumni] = useState(null);
     const [message, setMessage] = useState('');
     const [searchQuery, setSearchQuery] = useState('');
+    const [companyFilter, setCompanyFilter] = useState('ALL');
+    const [showFilters, setShowFilters] = useState(false);
     const fetchData = async () => {
         try {
             setLoading(true);
@@ -42,10 +45,11 @@ export default function Network() {
             await axios.post(`${API_URL}/mentorship/request`, { alumniId: selectedAlumni._id, message }, { headers: { Authorization: `Bearer ${token}` } });
             setModalOpen(false);
             setMessage('');
+            toast.success(`Mentorship request sent to ${selectedAlumni.firstName}!`);
             fetchData(); // Refresh to show new request
         }
         catch (error) {
-            alert(error.response?.data?.message || 'Failed to send request');
+            toast.error(error.response?.data?.message || 'Failed to send request');
         }
     };
     const getStatusBadge = (status) => {
@@ -56,7 +60,15 @@ export default function Network() {
             default: return null;
         }
     };
-    const filteredAlumni = alumniList.filter((a) => `${a.firstName} ${a.lastName} ${a.currentCompany} ${a.currentJobTitle}`.toLowerCase().includes(searchQuery.toLowerCase()));
+    const companies = useMemo(() => {
+        const set = new Set(alumniList.map((a) => a.currentCompany).filter(Boolean));
+        return ['ALL', ...Array.from(set)];
+    }, [alumniList]);
+    const filteredAlumni = alumniList.filter((a) => {
+        const matchesQuery = `${a.firstName} ${a.lastName} ${a.currentCompany} ${a.currentJobTitle}`.toLowerCase().includes(searchQuery.toLowerCase());
+        const matchesCompany = companyFilter === 'ALL' || a.currentCompany === companyFilter;
+        return matchesQuery && matchesCompany;
+    });
     if (loading)
         return (<div className="flex h-64 items-center justify-center">
       <div className="w-10 h-10 border-4 border-sage/100 border-t-transparent rounded-full animate-spin"></div>
@@ -68,17 +80,17 @@ export default function Network() {
           <Users size={120}/>
         </div>
         <div className="relative z-10">
-          <h1 className="text-3xl font-extrabold text-ink tracking-tight">Professional Network</h1>
-          <p className="text-cream/500 mt-2 font-medium max-w-xl">
+          <h1 className="font-display text-3xl font-extrabold text-ink tracking-tight">Professional Network</h1>
+          <p className="text-muted mt-2 font-medium max-w-xl">
             Connect with alumni, industry professionals, and peers. Request 1-on-1 mentorship to accelerate your career growth.
           </p>
         </div>
         <div className="relative z-10 w-full md:w-auto">
           <div className="flex bg-sage/10 p-1 rounded-xl">
-            <button onClick={() => setActiveTab('directory')} className={`flex-1 px-6 py-2.5 rounded-lg font-bold text-sm transition-all ${activeTab === 'directory' ? 'bg-white text-forest shadow-sm' : 'text-cream/500 hover:text-forest-dark'}`}>
+            <button onClick={() => setActiveTab('directory')} className={`flex-1 px-6 py-2.5 rounded-lg font-bold text-sm transition-all ${activeTab === 'directory' ? 'bg-white text-forest shadow-sm' : 'text-muted hover:text-forest-dark'}`}>
               Directory
             </button>
-            <button onClick={() => setActiveTab('requests')} className={`flex-1 px-6 py-2.5 rounded-lg font-bold text-sm transition-all flex items-center justify-center gap-2 ${activeTab === 'requests' ? 'bg-white text-forest shadow-sm' : 'text-cream/500 hover:text-forest-dark'}`}>
+            <button onClick={() => setActiveTab('requests')} className={`flex-1 px-6 py-2.5 rounded-lg font-bold text-sm transition-all flex items-center justify-center gap-2 ${activeTab === 'requests' ? 'bg-white text-forest shadow-sm' : 'text-muted hover:text-forest-dark'}`}>
               Requests {requests.length > 0 && <span className="bg-sage/20 text-forest px-2 py-0.5 rounded-full text-[10px]">{requests.length}</span>}
             </button>
           </div>
@@ -90,12 +102,19 @@ export default function Network() {
           <div className="flex flex-col md:flex-row gap-4 items-center">
             <div className="relative flex-1 w-full">
               <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-muted" size={18}/>
-              <input type="text" placeholder="Search by name, company, or role..." value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)} className="w-full pl-12 pr-4 py-3 bg-white border border-sage/20 rounded-xl focus:ring-2 focus:ring-sage/100 outline-none font-medium text-sm transition-shadow shadow-sm"/>
+              <input type="text" placeholder="Search by name, company, or role..." value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)} className="w-full pl-12 pr-4 py-3 bg-white border border-sage/20 rounded-xl focus:ring-2 focus:ring-forest/20 outline-none font-medium text-sm transition-shadow shadow-sm"/>
             </div>
-            <button className="bg-white border border-sage/20 text-forest-dark/70 px-6 py-3 rounded-xl font-bold flex items-center gap-2 hover:bg-cream/50 transition-colors shadow-sm w-full md:w-auto justify-center">
-              <Filter size={18}/> Filters
+            <button type="button" onClick={() => setShowFilters((v) => !v)} className={`border px-6 py-3 rounded-xl font-bold flex items-center gap-2 transition-colors shadow-sm w-full md:w-auto justify-center ${showFilters || companyFilter !== 'ALL' ? 'bg-forest text-cream border-forest' : 'bg-white border-sage/20 text-forest-dark/80 hover:bg-cream/50'}`}>
+              <Filter size={18}/> Filters {companyFilter !== 'ALL' ? '(1)' : ''}
             </button>
           </div>
+
+          {showFilters && companies.length > 1 && (<div className="flex flex-wrap items-center gap-2 bg-white p-4 rounded-2xl border border-sage/20 shadow-sm">
+              <span className="text-xs font-bold text-muted uppercase tracking-wider mr-2">Company:</span>
+              {companies.map((c) => (<button key={c} type="button" onClick={() => setCompanyFilter(c)} className={`px-3 py-1.5 rounded-lg text-xs font-bold transition ${companyFilter === c ? 'bg-forest text-cream' : 'bg-cream text-forest-dark hover:bg-sage/20'}`}>
+                  {c === 'ALL' ? 'All Companies' : c}
+                </button>))}
+            </div>)}
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             <AnimatePresence>

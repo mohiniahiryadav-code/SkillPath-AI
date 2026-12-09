@@ -12,6 +12,12 @@ export default function SkillPathCanvas({ variant = 'hero', className = '' }) {
     const container = containerRef.current;
     if (!container) return;
 
+    const prefersReducedMotion =
+      typeof window !== 'undefined' &&
+      window.matchMedia &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReducedMotion) return undefined;
+
     let renderer;
     let animationFrameId;
     let resizeObserver;

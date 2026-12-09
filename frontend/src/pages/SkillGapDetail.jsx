@@ -2,6 +2,8 @@ import React, { useState, useEffect, useCallback } from 'react';
 import { motion } from 'framer-motion';
 import { Target, RefreshCw, AlertTriangle, CheckCircle2, HelpCircle, XCircle, ChevronDown, ChevronUp, ArrowRight, Zap, BarChart3, AlertCircle, ShieldCheck, Clock, } from 'lucide-react';
 import axios from 'axios';
+import toast from 'react-hot-toast';
+import { RadarChart, PolarGrid, PolarAngleAxis, PolarRadiusAxis, Radar, ResponsiveContainer, Tooltip as RechartsTooltip, Legend } from 'recharts';
 import { useNavigate } from 'react-router-dom';
 import { useCareerTarget } from '../context/CareerContext';
 import { API_URL } from '../config/api.js';
@@ -173,9 +175,10 @@ export default function SkillGapDetail() {
             });
             setLoading(true);
             await fetchAnalysis();
+            toast.success('Skill gaps recalculated from your latest evidence.');
         }
         catch (err) {
-            alert(err.response?.data?.message || 'Recalculation failed. Please try again.');
+            toast.error(err.response?.data?.message || 'Recalculation failed. Please try again.');
         }
         finally {
             setRecalculating(false);
@@ -277,10 +280,42 @@ export default function SkillGapDetail() {
       {analysis.summaryDiagnosis && (<div className="flex items-start gap-3 bg-sage/10 border border-sage/30 rounded-2xl p-5">
           <ShieldCheck className="text-forest shrink-0 mt-0.5" size={20}/>
           <div>
-            <p className="text-sm font-bold text-forest mb-0.5">
+            <p className="text-sm font-bold text-forest mb-0.5 tabular-nums">
               Readiness Score: {analysis.readinessScore ?? 0}%
             </p>
             <p className="text-sm text-forest-dark font-medium">{analysis.summaryDiagnosis}</p>
+          </div>
+        </div>)}
+
+      {/* ── Skill Proficiency Radar (Real Backend Evidence vs Target) ─────── */}
+      {gaps.length >= 3 && (<div className="bg-white rounded-3xl border border-sage/30 p-6 shadow-sm">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+            <div>
+              <h2 className="font-display text-lg font-extrabold text-forest">Proficiency Radar</h2>
+              <p className="text-xs text-muted font-medium">
+                Measured evidence proficiency vs. role requirement across {Math.min(gaps.length, 8)} prioritized skills
+              </p>
+            </div>
+            <span className="text-[11px] font-bold px-2.5 py-1 rounded-full bg-sage-light text-forest self-start sm:self-auto">
+              Real Evidence Only
+            </span>
+          </div>
+          <div className="h-72 w-full">
+            <ResponsiveContainer width="100%" height="100%">
+              <RadarChart cx="50%" cy="50%" outerRadius="74%" data={gaps.slice(0, 8).map((g) => ({
+                skill: (g.skillName || 'Skill').length > 14 ? `${(g.skillName || 'Skill').slice(0, 12)}…` : (g.skillName || 'Skill'),
+                current: typeof g.currentProficiency === 'number' ? g.currentProficiency : 0,
+                required: typeof g.requiredProficiency === 'number' ? g.requiredProficiency : 70,
+            }))}>
+                <PolarGrid stroke="#DCEBE5"/>
+                <PolarAngleAxis dataKey="skill" tick={{ fill: '#172B27', fontSize: 11, fontWeight: 600 }}/>
+                <PolarRadiusAxis angle={30} domain={[0, 100]} tick={{ fill: '#71817B', fontSize: 10 }}/>
+                <Radar name="Required" dataKey="required" stroke="#E3B341" fill="#E3B341" fillOpacity={0.18} strokeWidth={2}/>
+                <Radar name="Measured" dataKey="current" stroke="#123F36" fill="#123F36" fillOpacity={0.35} strokeWidth={2}/>
+                <RechartsTooltip contentStyle={{ borderRadius: '14px', border: '1px solid #DCEBE5', fontSize: '12px' }}/>
+                <Legend wrapperStyle={{ fontSize: '12px', fontWeight: 600 }}/>
+              </RadarChart>
+            </ResponsiveContainer>
           </div>
         </div>)}
 

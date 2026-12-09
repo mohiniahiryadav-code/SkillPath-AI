@@ -1,8 +1,11 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, lazy, Suspense } from 'react';
 import axios from 'axios';
+import toast from 'react-hot-toast';
 import { Book, CheckCircle2, Circle, PlayCircle, ExternalLink, RefreshCw, Zap, Clock, ArrowRight, Flag, Map, AlertTriangle, Award } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { API_URL } from '../config/api.js';
+
+const LearningJourney3D = lazy(() => import('../components/three/LearningJourney3D'));
 export default function LearningPath() {
     const [path, setPath] = useState(null);
     const [loading, setLoading] = useState(true);
@@ -33,10 +36,11 @@ export default function LearningPath() {
                 headers: { Authorization: `Bearer ${token}` }
             });
             setPath(res.data.data);
+            toast.success('Adaptive learning roadmap sequenced!');
         }
         catch (error) {
             console.error(error);
-            alert(error.response?.data?.message || 'Failed to generate learning path.');
+            toast.error(error.response?.data?.message || 'Failed to generate learning path.');
         }
         finally {
             setGenerating(false);
@@ -49,9 +53,16 @@ export default function LearningPath() {
                 headers: { Authorization: `Bearer ${token}` }
             });
             setPath(res.data.data);
+            if (status === 'COMPLETED') {
+                toast.success('Milestone completed! Progress saved.');
+            }
+            else if (status === 'IN_PROGRESS') {
+                toast.success('Module marked in progress.');
+            }
         }
         catch (error) {
             console.error(error);
+            toast.error('Failed to update module status.');
         }
     };
     if (loading)
@@ -73,7 +84,7 @@ export default function LearningPath() {
           <div className="inline-flex items-center gap-2 px-3 py-1 bg-forest/10 text-forest rounded-full text-xs font-bold tracking-wide uppercase mb-3">
             <Zap size={14} className="text-gold"/> Adaptive AI Curriculum
           </div>
-          <h1 className="text-3xl font-black text-forest tracking-tight">Adaptive Learning Roadmap</h1>
+          <h1 className="font-display text-3xl font-extrabold text-forest tracking-tight">Adaptive Learning Roadmap</h1>
           <p className="text-muted mt-2 font-medium">
             Dynamically sequenced based on prerequisite dependencies and prioritized skill gaps. Poor assessment scores automatically inject reinforcement modules.
           </p>
@@ -114,7 +125,12 @@ export default function LearningPath() {
           <button onClick={handleGenerate} disabled={generating} className="bg-forest text-cream px-8 py-3.5 rounded-2xl font-bold hover:bg-forest-dark transition shadow-lg">
             Generate Roadmap Now
           </button>
-        </div>) : (<div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        </div>) : (<div className="space-y-8">
+          <Suspense fallback={<div className="h-[280px] rounded-3xl bg-forest-dark/90 animate-pulse flex items-center justify-center text-sage-light text-xs font-semibold">Loading 3D Learning Trajectory...</div>}>
+            <LearningJourney3D items={path.items} progressPct={path.progress || 0}/>
+          </Suspense>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
           
           {/* Progress Overview Sidebar (4 cols) */}
           <div className="lg:col-span-4 space-y-6">
@@ -289,6 +305,7 @@ export default function LearningPath() {
             </div>
           </div>
 
+          </div>
         </div>)}
     </div>);
 }

@@ -421,8 +421,8 @@ export default function StudyPlanner() {
           <div className="flex flex-wrap items-start gap-6 justify-between">
             <div className="space-y-3 flex-1 min-w-0">
               <div className="flex flex-wrap gap-2 text-xs font-bold">
-                <span className="bg-forest/10 text-forest px-3 py-1 rounded-full">
-                  📅 {new Date(plan.startDate).toLocaleDateString()} → {new Date(plan.endDate).toLocaleDateString()}
+                <span className="bg-forest/10 text-forest px-3 py-1 rounded-full inline-flex items-center gap-1.5">
+                  <CalendarDays size={12}/> {new Date(plan.startDate).toLocaleDateString()} → {new Date(plan.endDate).toLocaleDateString()}
                 </span>
                 <span className={`px-3 py-1 rounded-full ${plan.status === 'ACTIVE' ? 'bg-green-100 text-green-700' : 'bg-gray-100 text-gray-500'}`}>
                   {plan.status}
@@ -590,8 +590,8 @@ export default function StudyPlanner() {
                   <div className="flex-1 min-w-0">
                     <p className="font-bold text-forest text-sm truncate">{task.title}</p>
                     <div className="flex flex-wrap gap-2 mt-1">
-                      <span className="text-xs text-muted font-semibold">
-                        📅 {new Date(task.scheduledDate).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' })}
+                      <span className="text-xs text-muted font-semibold inline-flex items-center gap-1">
+                        <CalendarDays size={11}/> {new Date(task.scheduledDate).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' })}
                       </span>
                       <span className="text-xs font-bold text-sage">{task.skillName}</span>
                       <span className="text-xs text-muted flex items-center gap-0.5">

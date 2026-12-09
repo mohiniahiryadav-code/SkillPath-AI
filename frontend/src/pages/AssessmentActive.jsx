@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import axios from 'axios';
+import toast from 'react-hot-toast';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import { Clock } from 'lucide-react';
 import { API_URL } from '../config/api.js';
@@ -50,7 +51,7 @@ export default function AssessmentActive({ isWrapped, isPaused, onEndAssessment 
             }
         }
         catch (error) {
-            alert(error.response?.data?.message || 'Error submitting answer');
+            toast.error(error.response?.data?.message || 'Error submitting answer');
         }
         finally {
             setLoading(false);
@@ -83,7 +84,7 @@ export default function AssessmentActive({ isWrapped, isPaused, onEndAssessment 
         </div>
 
         <div className="space-y-3 mb-8">
-          {question.options.map((opt, idx) => (<button key={idx} onClick={() => setSelectedOption(idx)} className={`w-full text-left p-4 rounded-lg border transition-all ${selectedOption === idx ? 'border-forest bg-sage/10 ring-2 ring-blue-200' : 'border-sage/20 hover:border-blue-300 hover:bg-cream'}`}>
+          {question.options.map((opt, idx) => (<button key={idx} onClick={() => setSelectedOption(idx)} className={`w-full text-left p-4 rounded-xl border transition-all ${selectedOption === idx ? 'border-forest bg-sage/15 ring-2 ring-forest/20 font-semibold text-forest' : 'border-sage/30 hover:border-forest/40 hover:bg-cream'}`}>
               {opt}
             </button>))}
         </div>

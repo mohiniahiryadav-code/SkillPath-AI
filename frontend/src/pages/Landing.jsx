@@ -1,202 +1,288 @@
+import { Suspense, lazy, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
-import { Brain, Target, Users, BookOpen, ChevronRight, Activity, Compass, Zap, TrendingUp, Shield, Bot, ArrowRight, Star, CheckCircle2 } from 'lucide-react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import {
+  Brain, Target, Users, CalendarDays, ChevronRight, Activity,
+  Compass, TrendingUp, Shield, Bot, ArrowRight, CheckCircle2, Layers
+} from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
-import { motion } from 'framer-motion';
-import SkillPathCanvas from '../components/three/SkillPathCanvas';
+
+gsap.registerPlugin(ScrollTrigger);
+
+const SkillPathCanvas = lazy(() => import('../components/three/SkillPathCanvas'));
+
 const FEATURES = [
-    {
-        icon: Brain,
-        title: 'AI Skill Gap Engine',
-        description: 'Machine learning algorithms map your current skills against real-time industry benchmarks for any target role.',
-        color: 'bg-forest/10 text-forest'
-    },
-    {
-        icon: Target,
-        title: 'Digital Career Twin',
-        description: 'A living digital replica of your career trajectory — updated in real time as you learn, practice and complete assessments.',
-        color: 'bg-gold/10 text-gold'
-    },
-    {
-        icon: Bot,
-        title: 'RAG-Grounded AI Mentor',
-        description: 'Context-aware personal coach that synthesizes your Career Twin profile and uploaded course notes to give precise guidance.',
-        color: 'bg-sage/20 text-forest'
-    },
-    {
-        icon: Activity,
-        title: 'What-if Career Simulator',
-        description: 'Simulate hypothetical skill improvements and instantly see how they project onto your career readiness score.',
-        color: 'bg-forest/10 text-forest'
-    },
-    {
-        icon: Shield,
-        title: 'AI-Proctored Assessments',
-        description: 'Adaptive assessments with live face detection and multi-face alerts, ensuring verified and credible skill scores.',
-        color: 'bg-amber-50 text-amber-700'
-    },
-    {
-        icon: Users,
-        title: 'Alumni Mentorship Network',
-        description: 'Connect with industry professionals and alumni at your dream companies for direct 1-on-1 career mentorship.',
-        color: 'bg-emerald-50 text-emerald-700'
-    },
+  {
+    icon: Layers,
+    title: 'Evidence-Aware Skill Gaps',
+    description: 'Weights verified assessments (1.0), self-declared (0.5), and resume claims (0.3) against real job role benchmarks.',
+  },
+  {
+    icon: CalendarDays,
+    title: 'Topological Study Planner',
+    description: 'Schedules daily Learn, Revise, and Quiz tasks ordered by skill prerequisites and your available study hours.',
+  },
+  {
+    icon: Bot,
+    title: 'RAG-Grounded AI Mentor',
+    description: 'Upload PDF or TXT course syllabi and get coaching answers with transparent document citations.',
+  },
+  {
+    icon: Activity,
+    title: 'What-If Career Simulator',
+    description: 'Simulate targeted skill improvements and preview projected readiness and weeks-to-hire in real time.',
+  },
+  {
+    icon: Shield,
+    title: 'AI-Proctored Assessments',
+    description: 'Adaptive quizzes with webcam and tab-switch monitoring plus automatic remediation labs below 60%.',
+  },
+  {
+    icon: Users,
+    title: 'Alumni Mentorship Network',
+    description: 'Connect with verified alumni engineers at target companies for mentorship and interview preparation.',
+  },
 ];
-const STATS = [
-    { value: '50+', label: 'Career Roles Mapped' },
-    { value: '500+', label: 'Practice Questions' },
-    { value: '95%', label: 'Placement Accuracy' },
-    { value: '8 Phases', label: 'AI-Powered Engine' },
+
+const WORKFLOW = [
+  { step: '01', icon: Brain, label: 'Parse & Profile', desc: 'Extract skills from your PDF resume or self-declare baseline.' },
+  { step: '02', icon: Target, label: 'Diagnose Gaps', desc: 'Benchmark against target roles with evidence-weighted scoring.' },
+  { step: '03', icon: CalendarDays, label: 'Execute Plan', desc: 'Follow your prerequisite-ordered Study Planner and Learning Path.' },
+  { step: '04', icon: TrendingUp, label: 'Verify & Track', desc: 'Prove mastery in adaptive quizzes and mock interviews.' },
 ];
+
 export default function Landing() {
-    const { user } = useAuth();
-    return (<div className="min-h-screen bg-cream overflow-x-hidden">
+  const { user } = useAuth();
+  const rootRef = useRef(null);
 
-      {/* Hero Section */}
-      <section className="relative min-h-[90vh] flex flex-col items-center justify-center text-center px-6 py-24 overflow-hidden">
-        
-        {/* Background decoration + Three.js 3D Skill Constellation */}
-        <div className="absolute inset-0 pointer-events-none overflow-hidden">
-          <div className="absolute -top-32 -left-32 w-[500px] h-[500px] bg-sage/20 rounded-full blur-3xl opacity-60"/>
-          <div className="absolute -bottom-32 -right-32 w-[400px] h-[400px] bg-gold/10 rounded-full blur-3xl opacity-40"/>
-          <SkillPathCanvas variant="hero" className="absolute inset-0 w-full h-full opacity-90"/>
-        </div>
+  useEffect(() => {
+    const prefersReduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced || !rootRef.current) return undefined;
 
-        <div className="relative z-10 max-w-5xl mx-auto">
-          {/* Version badge */}
-          <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-sage/30 text-forest font-bold text-sm mb-8 shadow-sm">
-            <span className="flex h-2 w-2 rounded-full bg-emerald-500 animate-pulse"/>
-            AI Career Intelligence Platform — Now Live
-          </motion.div>
+    const ctx = gsap.context(() => {
+      gsap.from('.hero-stagger', {
+        y: 24,
+        opacity: 0,
+        duration: 0.75,
+        stagger: 0.1,
+        ease: 'power3.out',
+      });
 
-          {/* Headline */}
-          <motion.h1 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }} className="text-5xl sm:text-6xl lg:text-7xl font-black text-forest tracking-tight leading-[1.05] text-balance mb-6">
-            Bridge the gap between<br />
-            <span className="relative">
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-forest via-sage to-gold">
-                Education and Industry
-              </span>
+      gsap.from('.feature-card', {
+        scrollTrigger: {
+          trigger: '.features-grid',
+          start: 'top 82%',
+        },
+        y: 24,
+        opacity: 0,
+        duration: 0.6,
+        stagger: 0.08,
+        ease: 'power2.out',
+      });
+
+      gsap.from('.workflow-step', {
+        scrollTrigger: {
+          trigger: '.workflow-grid',
+          start: 'top 84%',
+        },
+        y: 20,
+        opacity: 0,
+        duration: 0.55,
+        stagger: 0.09,
+        ease: 'power2.out',
+      });
+    }, rootRef);
+
+    return () => ctx.revert();
+  }, []);
+
+  return (
+    <div ref={rootRef} className="min-h-screen bg-cream text-ink overflow-x-hidden">
+      {/* Top Navbar */}
+      <header className="sticky top-0 z-40 bg-cream/85 backdrop-blur-md border-b border-sage/25">
+        <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+          <Link to="/" className="flex items-center gap-2.5">
+            <div className="w-9 h-9 rounded-xl bg-forest text-gold flex items-center justify-center shadow-xs">
+              <Compass size={19} strokeWidth={2.2} />
+            </div>
+            <span className="font-display font-extrabold text-lg text-forest tracking-tight">
+              SkillPath AI
             </span>
-          </motion.h1>
+          </Link>
 
-          {/* Sub-headline */}
-          <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }} className="text-xl text-forest-dark/70 max-w-2xl mx-auto leading-relaxed mb-10">
-            SkillPath AI analyzes your skills against real industry benchmarks, identifies your exact gaps, synthesizes your Digital Career Twin, and generates a hyper-personalized roadmap to get you hired.
-          </motion.p>
+          <nav className="hidden md:flex items-center gap-7 text-sm font-medium text-muted">
+            <a href="#features" className="hover:text-forest transition-colors">Platform</a>
+            <a href="#workflow" className="hover:text-forest transition-colors">How it works</a>
+          </nav>
 
-          {/* CTA Buttons */}
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }} className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16">
-            {user ? (<Link to="/dashboard" className="w-full sm:w-auto px-8 py-4 bg-forest hover:bg-forest-dark text-white rounded-2xl font-black text-lg shadow-xl shadow-forest/25 transition-all flex items-center justify-center gap-2 group">
-                Go to Dashboard <ArrowRight size={20} className="group-hover:translate-x-1 transition-transform"/>
-              </Link>) : (<>
-                <Link to="/register" className="w-full sm:w-auto px-8 py-4 bg-forest hover:bg-forest-dark text-white rounded-2xl font-black text-lg shadow-xl shadow-forest/25 transition-all flex items-center justify-center gap-2 group">
-                  Start for Free <ChevronRight size={20} className="group-hover:translate-x-1 transition-transform"/>
-                </Link>
-                <Link to="/login" className="w-full sm:w-auto px-8 py-4 bg-white hover:bg-cream text-forest border border-sage/40 rounded-2xl font-bold text-lg shadow-sm transition-all flex items-center justify-center gap-2">
+          <div className="flex items-center gap-3">
+            {user ? (
+              <Link
+                to="/dashboard"
+                className="px-4 py-2 rounded-xl bg-forest text-cream text-sm font-semibold hover:bg-forest-dark transition-colors flex items-center gap-1.5"
+              >
+                Dashboard <ArrowRight size={15} />
+              </Link>
+            ) : (
+              <>
+                <Link
+                  to="/login"
+                  className="px-4 py-2 rounded-xl text-sm font-semibold text-forest hover:bg-sage-light/60 transition-colors"
+                >
                   Sign In
                 </Link>
-              </>)}
-          </motion.div>
-
-          {/* Stats Row */}
-          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.4 }} className="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-3xl mx-auto">
-            {STATS.map((stat, i) => (<div key={i} className="bg-white/80 backdrop-blur-sm border border-sage/30 rounded-2xl p-4 shadow-sm">
-                <p className="text-2xl font-black text-forest">{stat.value}</p>
-                <p className="text-xs text-muted font-semibold mt-0.5">{stat.label}</p>
-              </div>))}
-          </motion.div>
+                <Link
+                  to="/register"
+                  className="px-4 py-2 rounded-xl bg-forest text-cream text-sm font-semibold hover:bg-forest-dark transition-colors shadow-xs"
+                >
+                  Get Started
+                </Link>
+              </>
+            )}
+          </div>
         </div>
-      </section>
+      </header>
 
-      {/* How It Works */}
-      <section className="px-6 py-20 bg-white">
-        <div className="max-w-5xl mx-auto text-center mb-14">
-          <span className="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-widest text-forest bg-sage/10 px-4 py-2 rounded-full mb-4">
-            <Zap size={14} className="text-gold"/> How It Works
-          </span>
-          <h2 className="text-4xl font-black text-forest tracking-tight">Your career journey in 4 steps</h2>
+      {/* Hero Section */}
+      <section className="relative min-h-[86vh] flex flex-col items-center justify-center text-center px-6 py-20 overflow-hidden">
+        <div className="absolute inset-0 pointer-events-none overflow-hidden">
+          <div className="absolute -top-28 -left-28 w-[460px] h-[460px] bg-sage/20 rounded-full blur-3xl opacity-55" />
+          <div className="absolute -bottom-28 -right-28 w-[380px] h-[380px] bg-gold/10 rounded-full blur-3xl opacity-45" />
+          <Suspense fallback={null}>
+            <SkillPathCanvas variant="hero" className="absolute inset-0 w-full h-full opacity-90" />
+          </Suspense>
         </div>
-        <div className="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {[
-            { step: '01', icon: Target, label: 'Set Your Target', desc: 'Choose your dream role and company. The system calibrates everything to your goal.' },
-            { step: '02', icon: Brain, label: 'Analyze Your Gaps', desc: 'AI compares your profile against role requirements and maps your exact skill gaps.' },
-            { step: '03', icon: BookOpen, label: 'Follow Your Roadmap', desc: 'Adaptive curriculum ordered by prerequisites — with feedback loops on poor results.' },
-            { step: '04', icon: TrendingUp, label: 'Track & Get Hired', desc: 'Your Career Twin updates in real time. Watch your readiness score climb to 100%.' },
-        ].map((item, i) => (<motion.div key={i} initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.1 }} className="relative bg-cream/60 border border-sage/30 rounded-3xl p-6 shadow-sm">
-              <div className="text-[10px] font-black text-gold tracking-widest uppercase mb-3">{item.step}</div>
-              <div className="w-10 h-10 bg-forest rounded-xl flex items-center justify-center text-cream mb-4">
-                <item.icon size={20}/>
-              </div>
-              <h3 className="font-black text-forest mb-2">{item.label}</h3>
-              <p className="text-sm text-muted font-medium leading-relaxed">{item.desc}</p>
-            </motion.div>))}
-        </div>
-      </section>
 
-      {/* Features Grid */}
-      <section className="px-6 py-20 bg-cream">
-        <div className="max-w-6xl mx-auto">
-          <div className="text-center mb-14">
-            <span className="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-widest text-forest bg-white px-4 py-2 rounded-full border border-sage/30 mb-4">
-              <Star size={14} className="text-gold"/> Platform Features
+        <div className="relative z-10 max-w-4xl mx-auto">
+          <div className="hero-stagger inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/90 border border-sage/35 text-forest font-semibold text-xs mb-7 shadow-xs">
+            <span className="flex h-2 w-2 rounded-full bg-emerald-600 animate-pulse" />
+            AI Career Intelligence &amp; Adaptive Study Platform
+          </div>
+
+          <h1 className="hero-stagger font-display text-4xl sm:text-6xl lg:text-[64px] font-extrabold text-forest tracking-tight leading-[1.06] mb-6">
+            Close your skill gaps.<br />
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-forest via-sage to-gold">
+              Accelerate your career.
             </span>
-            <h2 className="text-4xl font-black text-forest tracking-tight">Everything you need to get hired</h2>
-            <p className="text-muted mt-3 max-w-xl mx-auto text-lg">8 AI-powered modules working together to close your skill gap and land your dream role.</p>
-          </div>
+          </h1>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {FEATURES.map((feat, i) => (<motion.div key={i} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.08 }} className="bg-white p-8 rounded-3xl border border-sage/30 shadow-sm hover:shadow-md hover:border-sage/50 transition-all group">
-                <div className={`w-12 h-12 ${feat.color} rounded-2xl flex items-center justify-center mb-5 group-hover:scale-110 transition-transform`}>
-                  <feat.icon size={22}/>
+          <p className="hero-stagger text-base sm:text-lg text-ink/75 max-w-2xl mx-auto leading-relaxed mb-9">
+            SkillPath AI benchmarks your verified skills and resume against target industry roles, schedules a prerequisite-ordered study plan, and proves your readiness through adaptive testing.
+          </p>
+
+          <div className="hero-stagger flex flex-col sm:flex-row items-center justify-center gap-3.5">
+            {user ? (
+              <Link
+                to="/dashboard"
+                className="w-full sm:w-auto px-7 py-3.5 bg-forest hover:bg-forest-dark text-cream rounded-xl font-semibold text-base shadow-lg shadow-forest/15 transition-all flex items-center justify-center gap-2 group"
+              >
+                Open Dashboard <ArrowRight size={18} className="group-hover:translate-x-0.5 transition-transform" />
+              </Link>
+            ) : (
+              <>
+                <Link
+                  to="/register"
+                  className="w-full sm:w-auto px-7 py-3.5 bg-forest hover:bg-forest-dark text-cream rounded-xl font-semibold text-base shadow-lg shadow-forest/15 transition-all flex items-center justify-center gap-2 group"
+                >
+                  Start Free <ChevronRight size={18} className="group-hover:translate-x-0.5 transition-transform" />
+                </Link>
+                <Link
+                  to="/login"
+                  className="w-full sm:w-auto px-7 py-3.5 bg-white hover:bg-sage-light/40 text-forest border border-sage/40 rounded-xl font-semibold text-base transition-all flex items-center justify-center"
+                >
+                  Try Demo Account
+                </Link>
+              </>
+            )}
+          </div>
+        </div>
+      </section>
+
+      {/* Core Capabilities */}
+      <section id="features" className="py-20 px-6 max-w-7xl mx-auto">
+        <div className="max-w-2xl mb-12">
+          <p className="text-xs font-bold text-forest uppercase tracking-widest mb-2">Platform</p>
+          <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-forest mb-3">
+            Built for measurable placement readiness
+          </h2>
+          <p className="text-muted text-base leading-relaxed">
+            Every module connects inside a closed feedback loop — from resume extraction to verified assessments and study plan recalibration.
+          </p>
+        </div>
+
+        <div className="features-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          {FEATURES.map((feature) => (
+            <div
+              key={feature.title}
+              className="feature-card bg-white p-6 rounded-2xl border border-sage/30 hover:border-forest/35 transition-all shadow-xs hover:shadow-md flex flex-col justify-between"
+            >
+              <div>
+                <div className="w-10 h-10 rounded-xl bg-sage-light/70 text-forest flex items-center justify-center mb-4">
+                  <feature.icon size={20} strokeWidth={2} />
                 </div>
-                <h3 className="text-lg font-black text-forest mb-2">{feat.title}</h3>
-                <p className="text-sm text-muted font-medium leading-relaxed">{feat.description}</p>
-              </motion.div>))}
-          </div>
+                <h3 className="font-display text-lg font-bold text-forest mb-2">{feature.title}</h3>
+                <p className="text-sm text-muted leading-relaxed">{feature.description}</p>
+              </div>
+            </div>
+          ))}
         </div>
       </section>
 
-      {/* Social Proof / Checklist */}
-      <section className="px-6 py-20 bg-white">
-        <div className="max-w-4xl mx-auto">
-          <div className="bg-forest rounded-3xl p-10 md:p-14 text-center relative overflow-hidden">
-            <div className="absolute inset-0 opacity-5">
-              <Compass size={400} className="absolute -right-20 -top-20"/>
-            </div>
-            <h2 className="text-3xl md:text-4xl font-black text-cream mb-6 relative z-10">
-              Stop guessing. Start tracking.
+      {/* Workflow */}
+      <section id="workflow" className="py-16 px-6 bg-white border-y border-sage/25">
+        <div className="max-w-7xl mx-auto">
+          <div className="max-w-xl mb-12">
+            <p className="text-xs font-bold text-forest uppercase tracking-widest mb-2">Workflow</p>
+            <h2 className="font-display text-3xl font-extrabold text-forest">
+              From resume upload to interview ready
             </h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-2xl mx-auto mb-10 relative z-10 text-left">
-              {[
-            'Resume-parsed skill extraction',
-            'Company-specific interview prep',
-            'Adaptive proctored assessments',
-            'AI mentor grounded in your profile',
-            'Live career readiness score',
-            'One-click roadmap generation',
-        ].map((item, i) => (<div key={i} className="flex items-center gap-3 text-sage font-semibold text-sm">
-                  <CheckCircle2 size={18} className="text-gold shrink-0"/>
-                  {item}
-                </div>))}
-            </div>
-            <div className="relative z-10">
-              {user ? (<Link to="/dashboard" className="inline-flex items-center gap-2 bg-gold hover:bg-yellow-400 text-forest font-black px-8 py-4 rounded-2xl text-lg shadow-lg transition group">
-                  Open Dashboard <ArrowRight size={20} className="group-hover:translate-x-1 transition-transform"/>
-                </Link>) : (<Link to="/register" className="inline-flex items-center gap-2 bg-gold hover:bg-yellow-400 text-forest font-black px-8 py-4 rounded-2xl text-lg shadow-lg transition group">
-                  Get Started Free <ArrowRight size={20} className="group-hover:translate-x-1 transition-transform"/>
-                </Link>)}
-            </div>
+          </div>
+
+          <div className="workflow-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {WORKFLOW.map((item) => (
+              <div key={item.step} className="workflow-step p-5 rounded-2xl bg-cream/70 border border-sage/25">
+                <div className="flex items-center justify-between mb-4">
+                  <div className="w-9 h-9 rounded-xl bg-forest text-gold flex items-center justify-center">
+                    <item.icon size={17} />
+                  </div>
+                  <span className="text-xs font-bold text-muted tabular-nums">{item.step}</span>
+                </div>
+                <h3 className="font-display font-bold text-forest text-base mb-1.5">{item.label}</h3>
+                <p className="text-xs text-muted leading-relaxed">{item.desc}</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* Footer */}
-      <footer className="bg-cream border-t border-sage/20 px-6 py-8 text-center">
-        <div className="flex items-center justify-center gap-2 mb-2">
-          <Compass size={18} className="text-forest"/>
-          <span className="font-black text-forest">SkillPath AI</span>
-        </div>
-        <p className="text-xs text-muted">AI-Powered Personalized Learning & Career Skill-Gap Prediction Platform</p>
-      </footer>
+      {/* Footer CTA */}
+      <section className="py-20 px-6 max-w-6xl mx-auto">
+        <div className="bg-forest-dark text-cream rounded-3xl p-10 sm:p-14 flex flex-col md:flex-row items-start md:items-center justify-between gap-8 shadow-xl">
+          <div className="max-w-xl">
+            <h2 className="font-display text-2xl sm:text-3xl font-extrabold mb-3">
+              Ready to benchmark your skills?
+            </h2>
+            <p className="text-cream/75 text-sm sm:text-base leading-relaxed">
+              Launch your personalized Study Planner, verify your skills with proctored quizzes, and track real readiness.
+            </p>
+            <div className="flex flex-wrap gap-4 mt-5 text-xs text-sage font-medium">
+              <span className="flex items-center gap-1.5"><CheckCircle2 size={14} className="text-gold" /> Evidence-Weighted Scoring</span>
+              <span className="flex items-center gap-1.5"><CheckCircle2 size={14} className="text-gold" /> Instant Demo Access</span>
+            </div>
+          </div>
 
-    </div>);
+          <Link
+            to={user ? '/dashboard' : '/login'}
+            className="shrink-0 px-7 py-3.5 bg-gold hover:bg-gold-light text-forest font-bold rounded-xl transition-colors flex items-center gap-2"
+          >
+            {user ? 'Go to Dashboard' : 'Launch SkillPath AI'} <ArrowRight size={17} />
+          </Link>
+        </div>
+      </section>
+    </div>
+  );
 }
