@@ -6,9 +6,9 @@ An AI-Powered Personalized Learning & Career Skill-Gap Prediction Platform.
 SkillPath AI bridges the gap between university education and industry requirements. By analyzing a student's current skill set, extracting skills via NLP from their resume, and evaluating them against real-time industry roles, the platform generates a dynamic, hyper-personalized learning curriculum and predicts career readiness.
 
 ## 🏗️ Architecture
-This is a modern **MERN Stack + Python ML** Monorepo:
-* **Frontend:** React, Vite, Tailwind CSS v4, Recharts, Lucide Icons.
-* **Backend:** Node.js, Express, MongoDB (Mongoose), JWT Auth.
+This is a modern **MERN Stack (JavaScript ES6+ / JSX) + Python ML** Monorepo:
+* **Frontend:** React 19, JavaScript ES6+, JSX, Vite, Tailwind CSS v4, Recharts, Lucide Icons.
+* **Backend:** Node.js, Express 5 (Native ES6+ ESM), MongoDB (Mongoose), JWT Auth.
 * **ML Service:** Python, FastAPI, Scikit-learn (Random Forest / Logistic Regression).
 
 ## ✨ Core Features
@@ -46,7 +46,7 @@ NODE_ENV=development
 Start the backend server:
 ```bash
 npm run dev
-# OR: node node_modules/tsx/dist/cli.mjs watch src/server.ts
+# OR: node --watch src/server.js
 ```
 
 ### 2. Frontend Setup
@@ -77,6 +77,6 @@ To quickly test without creating manual profiles:
 1. Ensure your MongoDB Atlas URI is configured.
 2. Run the seeder script from the backend folder:
    ```bash
-   node node_modules/tsx/dist/cli.mjs src/scripts/seedAaravDemo.ts
+   node src/scripts/seedAaravDemo.js
    ```
 3. Go to the Login page (`http://localhost:5173/login`) and click the **"Load DEMO MODE (Student)"** button.

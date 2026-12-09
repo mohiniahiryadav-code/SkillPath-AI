@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>SkillPath AI – Abstract</title>
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 0.95in 1in 0.95in 1in;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Times New Roman", Times, Georgia, serif;
+      font-size: 12pt;
+      line-height: 1.72;
+      color: #111111;
+      background-color: #FFFFFF;
+    }
+
+    .page {
+      width: 100%;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 18pt;
+    }
+
+    .institute {
+      font-size: 15pt;
+      font-weight: 700;
+      line-height: 1.35;
+      margin-bottom: 4pt;
+    }
+
+    .doc-type {
+      font-size: 13.5pt;
+      font-weight: 700;
+      letter-spacing: 0.5pt;
+      line-height: 1.35;
+      margin-bottom: 4pt;
+    }
+
+    .project-title {
+      font-size: 13pt;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+
+    p.body-para {
+      text-align: justify;
+      margin-bottom: 14pt;
+      font-size: 11.8pt;
+      line-height: 1.72;
+    }
+
+    .keywords {
+      margin-top: 16pt;
+      font-size: 11.5pt;
+      line-height: 1.6;
+      text-align: left;
+    }
+
+    .keywords-label {
+      font-weight: 700;
+      font-style: italic;
+    }
+
+    .keywords-list {
+      font-style: italic;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="header">
+      <div class="institute">Acropolis Institute of Technology and Research</div>
+      <div class="doc-type">ABSTRACT</div>
+      <div class="project-title">SkillPath AI: AI-Powered Personalized Learning and Career Skill-Gap Prediction Platform</div>
+    </header>
+
+    <p class="body-para">
+      Career readiness and continuous skill alignment with evolving industry standards are essential for university students transitioning into technical software roles. Modern hiring evaluates verified technical proficiency, practical project application, problem-solving ability, and interview performance together. Despite completing academic coursework, many students struggle to identify which exact competencies are missing for their target job roles or how to prioritize their study time effectively. Early visibility into verified skill deficits enables structured learning, measurable progress, and stronger placement outcomes.
+    </p>
+
+    <p class="body-para">
+      Existing learning platforms and placement portals address these requirements only in isolated parts. Traditional course websites deliver static, one-size-fits-all playlists without diagnosing individual weaknesses, while standalone resume parsers and coding sites do not verify claimed abilities or link performance back to a study schedule. As a result, there is a lack of a unified system that distinguishes unverified resume claims from assessed mastery, models prerequisite skill dependencies, and adapts learning plans automatically. Other limitations include disconnected mock interview tools, lack of document-grounded mentoring, and absence of integrity monitoring during online skill evaluations.
+    </p>
+
+    <p class="body-para">
+      To overcome these gaps, this project presents <strong>SkillPath AI</strong>, an AI-powered personalized learning and career readiness platform. The system parses PDF resumes to extract technical skills and runs an evidence-aware Skill-Gap Engine using source provenance weights (1.0 for assessed/verified skills, 0.5 for self-declared, and 0.3 for resume claims) to classify high, medium, and low priority deficits alongside estimated hours to close. It synthesizes a dynamic Digital Career Twin across four cognitive factors—technical proficiency, practical application, interview readiness, and consistency—paired with an interactive prerequisite Skill Graph. A topological AI Study Planner schedules daily tasks synchronized with an adaptive Learning Path, rewarding XP and injecting targeted remediation labs whenever assessment or interview scores fall below 60%. The platform further integrates a RAG AI Career Mentor grounded in student-uploaded PDF/TXT syllabi with source citations, webcam- and tab-monitored proctored assessments, and adaptive mock interviews featuring rubric evaluation and code testing. The frontend is built with React 19 (JavaScript/JSX, Vite, Tailwind CSS v4), the backend with Node.js and Express 5 (JWT authentication), the database with MongoDB (Mongoose), and the machine learning microservice with Python FastAPI and Scikit-learn (with rule-based fallbacks), verified across 40 automated tests.
+    </p>
+
+    <div class="keywords">
+      <span class="keywords-label">Keywords:</span>
+      <span class="keywords-list">Skill-gap prediction, Digital Career Twin, personalized learning, adaptive assessments, study planner, retrieval-augmented generation (RAG), mock interviews, machine learning, MERN stack, EdTech.</span>
+    </div>
+  </div>
+</body>
+</html>

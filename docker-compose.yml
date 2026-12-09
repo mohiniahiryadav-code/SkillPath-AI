@@ -1,12 +1,16 @@
-version: '3.8'
 services:
   mongodb:
-    image: mongo:latest
+    image: mongo:8.0
     container_name: skillpath-mongo
     ports:
       - "27017:27017"
     volumes:
       - mongo-data:/data/db
+
+  ml-service:
+    build: ./ml-service
+    ports:
+      - "8000:8000"
 
   backend:
     build: ./backend
@@ -15,16 +19,21 @@ services:
     environment:
       - MONGO_URI=mongodb://mongodb:27017/skillpath-ai
       - JWT_SECRET=skillpath_secret_key_123
+      - ML_SERVICE_URL=http://ml-service:8000
       - PORT=5000
     depends_on:
       - mongodb
+      - ml-service
 
   frontend:
-    build: ./frontend
+    build:
+      context: ./frontend
+      args:
+        - VITE_API_URL=http://localhost:5000/api
     ports:
-      - "3000:3000"
-    environment:
-      - VITE_API_URL=http://localhost:5000/api
+      - "3000:80"
+    depends_on:
+      - backend
 
 volumes:
   mongo-data:

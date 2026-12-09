@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SkillPath AI – Academic Project Poster</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    @page {
+      size: 1600px 1600px;
+      margin: 0;
+    }
+
+    html, body {
+      width: 1600px;
+      height: 1600px;
+      background-color: #EAE9E3;
+      font-family: Georgia, "Times New Roman", serif;
+      color: #1A1A1A;
+      overflow: hidden;
+    }
+
+    .poster {
+      width: 1600px;
+      height: 1600px;
+      background-color: #EAE9E3;
+      padding: 26px 34px 26px 34px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    /* TOP HEADER BANNER */
+    .header-banner {
+      background-color: #BCBCA8;
+      border-radius: 18px;
+      height: 190px;
+      padding: 14px 30px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+
+    .logo-left {
+      width: 195px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .header-center {
+      flex: 1;
+      text-align: center;
+      color: #F7F7F2;
+      padding: 0 18px;
+    }
+
+    .header-title {
+      font-size: 35px;
+      font-weight: 400;
+      letter-spacing: 0.2px;
+      line-height: 1.2;
+      margin-bottom: 8px;
+      color: #FFFFFF;
+    }
+
+    .header-authors {
+      font-size: 19px;
+      line-height: 1.32;
+      color: #F5F5EE;
+      margin-bottom: 3px;
+    }
+
+    .header-dept {
+      font-size: 19.5px;
+      line-height: 1.3;
+      color: #F7F7F2;
+      margin-bottom: 3px;
+    }
+
+    .header-session {
+      font-size: 19.5px;
+      line-height: 1.28;
+      color: #F7F7F2;
+    }
+
+    .logo-right {
+      width: 195px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* MAIN BODY LAYOUT */
+    .main-grid {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 470px 1fr;
+      gap: 32px;
+      min-height: 0;
+    }
+
+    /* LEFT COLUMN */
+    .left-col {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      min-height: 0;
+    }
+
+    .abstract-card {
+      background-color: #C5C4D2;
+      border-radius: 16px;
+      padding: 18px 22px 20px 22px;
+    }
+
+    .abstract-title {
+      font-size: 21px;
+      font-weight: 700;
+      color: #141414;
+      margin-bottom: 8px;
+    }
+
+    .abstract-text {
+      font-size: 18.5px;
+      line-height: 1.42;
+      color: #1A1A1A;
+      text-align: left;
+    }
+
+    /* SECTION PILL HEADER */
+    .pill-header {
+      background-color: #828282;
+      color: #FFFFFF;
+      font-size: 21px;
+      font-weight: 400;
+      text-align: center;
+      padding: 6px 18px;
+      border-radius: 11px;
+      margin-bottom: 12px;
+      letter-spacing: 0.2px;
+    }
+
+    .section-block {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .body-text {
+      font-size: 18.5px;
+      line-height: 1.42;
+      color: #1A1A1A;
+      padding: 0 4px;
+    }
+
+    .bullet-list {
+      list-style: none;
+      padding: 0 4px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .bullet-list li {
+      font-size: 18.5px;
+      line-height: 1.38;
+      padding-left: 20px;
+      position: relative;
+      color: #1A1A1A;
+    }
+
+    .bullet-list li::before {
+      content: "•";
+      position: absolute;
+      left: 2px;
+      top: 0;
+      font-size: 20px;
+      line-height: 1.25;
+      color: #1A1A1A;
+    }
+
+    .numbered-list {
+      list-style: none;
+      padding: 0 4px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      counter-reset: item;
+    }
+
+    .numbered-list li {
+      font-size: 18.5px;
+      line-height: 1.36;
+      padding-left: 24px;
+      position: relative;
+      color: #1A1A1A;
+    }
+
+    .numbered-list li::before {
+      counter-increment: item;
+      content: counter(item) ".";
+      position: absolute;
+      left: 0;
+      top: 0;
+      font-weight: 400;
+    }
+
+    /* RIGHT AREA */
+    .right-area {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      min-height: 0;
+    }
+
+    .top-two-cols {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+      flex-shrink: 0;
+    }
+
+    /* INFOGRAPHIC 1: WIDE PIPELINE CARD */
+    .pipeline-card {
+      background-color: #FFFFFF;
+      border-radius: 6px;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 334px;
+      flex-shrink: 0;
+    }
+
+    /* BOTTOM TWO SUB-COLUMNS */
+    .bottom-two-cols {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+      min-height: 0;
+    }
+
+    .infographic-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      min-height: 0;
+    }
+
+    .white-panel {
+      background-color: #FFFFFF;
+      border-radius: 6px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .four-card-panel {
+      height: 360px;
+      justify-content: flex-start;
+      padding-top: 12px;
+      flex-shrink: 0;
+    }
+
+    .panel-title {
+      font-family: "Segoe UI", Arial, sans-serif;
+      font-size: 19px;
+      font-weight: 700;
+      color: #1B1B1B;
+      margin-bottom: 8px;
+      text-align: center;
+    }
+
+    .route-panel {
+      flex: 1;
+      min-height: 0;
+      padding: 6px 12px;
+    }
+
+    .conclusion-ack-col {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+  </style>
+</head>
+<body>
+  <div class="poster">
+    <!-- HEADER BANNER -->
+    <header class="header-banner">
+      <!-- Left Acropolis Emblem -->
+      <div class="logo-left">
+        <svg width="175" height="142" viewBox="0 0 220 175" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="110" cy="60" rx="64" ry="26" transform="rotate(-14 110 60)" fill="none" stroke="#8C2327" stroke-width="4.5" />
+          <ellipse cx="110" cy="60" rx="56" ry="20" transform="rotate(14 110 60)" fill="none" stroke="#22356B" stroke-width="3" opacity="0.85" />
+          <circle cx="110" cy="58" r="29" fill="#E8ECEF" stroke="#22356B" stroke-width="3" />
+          <polygon points="90,48 110,36 130,48" fill="#22356B" />
+          <rect x="92" y="49" width="36" height="4" fill="#8C2327" />
+          <rect x="95" y="54" width="5" height="17" fill="#22356B" />
+          <rect x="103" y="54" width="5" height="17" fill="#22356B" />
+          <rect x="112" y="54" width="5" height="17" fill="#22356B" />
+          <rect x="120" y="54" width="5" height="17" fill="#22356B" />
+          <rect x="91" y="72" width="38" height="4.5" fill="#22356B" />
+          <text x="110" y="122" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-size="27" font-weight="900" fill="#182032" letter-spacing="1">ACROPOLIS</text>
+          <text x="110" y="145" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="600" fill="#2B303A">Enlightening wisdom</text>
+        </svg>
+      </div>
+
+      <!-- Center Title & Details -->
+      <div class="header-center">
+        <h1 class="header-title">SkillPath AI – Personalized Learning &amp; Career Platform</h1>
+        <p class="header-authors">Mitali Rajput 0827CI241070, Mrigisha Verma 0827CI241077,<br />Niharika Solanki 0827CI241080, Mohini Yadav 0827CI241073</p>
+        <p class="header-dept">Department of Computer Science &amp; Information Technology, Acropolis Institute of Technology &amp; Research, Indore</p>
+        <p class="header-session">Group: G17 (Alpha) &nbsp;|&nbsp; Session: July – Dec 2026</p>
+      </div>
+
+      <!-- Right CSIT Atom Emblem -->
+      <div class="logo-right">
+        <svg width="165" height="142" viewBox="0 0 200 175" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="100" cy="88" rx="74" ry="26" transform="rotate(-32 100 88)" fill="none" stroke="#C85348" stroke-width="2.6" />
+          <ellipse cx="100" cy="88" rx="74" ry="26" transform="rotate(32 100 88)" fill="none" stroke="#859E49" stroke-width="2.6" />
+          <ellipse cx="100" cy="88" rx="28" ry="74" fill="none" stroke="#6E78B8" stroke-width="2.6" />
+          <circle cx="48" cy="48" r="5" fill="#C85348" />
+          <circle cx="155" cy="119" r="5" fill="#C85348" />
+          <circle cx="100" cy="16" r="5" fill="#859E49" />
+          <text x="100" y="102" text-anchor="middle" font-family="Arial Black, Impact, sans-serif" font-size="44" font-weight="900" fill="#13166B">CSIT</text>
+        </svg>
+      </div>
+    </header>
+
+    <!-- MAIN CONTENT GRID -->
+    <div class="main-grid">
+      <!-- LEFT COLUMN -->
+      <aside class="left-col">
+        <!-- Abstract -->
+        <section class="abstract-card">
+          <h2 class="abstract-title">Abstract</h2>
+          <p class="abstract-text">
+            SkillPath AI is an AI-powered personalized learning and career readiness platform designed to bridge the gap between academic learning and industry skill demands. By extracting skills from PDF resumes, applying evidence-weighted proficiency scoring, and computing a dynamic Digital Career Twin, the platform predicts job readiness and detects prioritized skill gaps. It combines an adaptive Study Planner, RAG AI Mentor, proctored quizzes, and adaptive mock interviews in a closed feedback loop.
+          </p>
+        </section>
+
+        <!-- Introduction -->
+        <section class="section-block">
+          <div class="pill-header">Introduction</div>
+          <p class="body-text">
+            Students often struggle to identify exact industry expectations for target software roles and lose time following generic tutorials. SkillPath AI unifies skill profiling, gap diagnosis, and adaptive learning inside a single workspace. Built on React 19, Express 5, MongoDB, and a Python FastAPI ML microservice, the platform evaluates verified assessments alongside resumes and self-declared skills to orchestrate personalized roadmaps, mock interviews, and real-time career readiness tracking.
+          </p>
+        </section>
+
+        <!-- Objectives -->
+        <section class="section-block">
+          <div class="pill-header">Objectives</div>
+          <ul class="bullet-list">
+            <li>To model a Digital Career Twin across technical, practical, interview, and consistency factors</li>
+            <li>To compute evidence-aware skill gaps using source weights and target role benchmarks</li>
+            <li>To generate prerequisite-ordered personalized Study Planners and adaptive learning paths</li>
+            <li>To deliver a document-grounded RAG AI Career Mentor and proctored adaptive assessments</li>
+            <li>To simulate company-specific mock interviews with automated skill feedback loops</li>
+          </ul>
+        </section>
+      </aside>
+
+      <!-- RIGHT AREA -->
+      <main class="right-area">
+        <!-- Row 1: Methodology & Results -->
+        <div class="top-two-cols">
+          <!-- Methodology -->
+          <section class="section-block">
+            <div class="pill-header">Methodology</div>
+            <ol class="numbered-list">
+              <li>Role taxonomy, skill dependency graph &amp; evidence weight design</li>
+              <li>React 19 (JSX) + Tailwind v4 UI &amp; Express 5 REST API development</li>
+              <li>PDF resume NLP parsing, RAG syllabus indexing &amp; Career Twin engine</li>
+              <li>Topological Study Planner, proctored quizzes &amp; adaptive interviews</li>
+              <li>Python FastAPI ML prediction &amp; 40 Vitest integration test suites</li>
+            </ol>
+          </section>
+
+          <!-- Results -->
+          <section class="section-block">
+            <div class="pill-header">Results</div>
+            <ul class="bullet-list">
+              <li>Full-stack MERN + Python ML platform built with Forest Green UI</li>
+              <li>Prioritized skill-gap scoring (High/Medium/Low) with hours-to-close</li>
+              <li>Bidirectional sync across quizzes, study tasks, modules &amp; +25 XP</li>
+              <li>RAG AI Mentor with document citations &amp; proctoring incident log</li>
+              <li>All 40 backend tests &amp; Vite production build verified cleanly</li>
+            </ul>
+          </section>
+        </div>
+
+        <!-- Row 2: Wide 6-Stage Pipeline Diagram (Matching the Train Journey Infographic) -->
+        <section class="pipeline-card">
+          <svg width="990" height="310" viewBox="0 -26 990 356" xmlns="http://www.w3.org/2000/svg">
+            <!-- Top Row Flags -->
+            <!-- 1. Crimson Flag -->
+            <g transform="translate(88, 20)">
+              <polygon points="0,0 132,0 120,66 -12,66" fill="#CE234B" />
+              <circle cx="58" cy="-4" r="22" fill="#FFFFFF" stroke="#CE234B" stroke-width="3" />
+              <rect x="49" y="-15" width="18" height="22" rx="2" fill="none" stroke="#CE234B" stroke-width="2" />
+              <line x1="53" y1="-9" x2="63" y2="-9" stroke="#CE234B" stroke-width="2" />
+              <line x1="53" y1="-3" x2="63" y2="-3" stroke="#CE234B" stroke-width="2" />
+              <text x="58" y="32" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">Resume &amp;</text>
+              <text x="58" y="50" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">Profiling</text>
+              <line x1="58" y1="66" x2="58" y2="112" stroke="#4D4D4D" stroke-width="1.8" />
+              <circle cx="58" cy="112" r="4" fill="#FFFFFF" stroke="#4D4D4D" stroke-width="2" />
+            </g>
+
+            <!-- 3. Emerald Flag -->
+            <g transform="translate(364, 20)">
+              <polygon points="0,0 132,0 120,66 -12,66" fill="#10A574" />
+              <circle cx="58" cy="-4" r="22" fill="#FFFFFF" stroke="#10A574" stroke-width="3" />
+              <circle cx="50" cy="-2" r="3.5" fill="#10A574" />
+              <circle cx="65" cy="-10" r="3.5" fill="#10A574" />
+              <circle cx="65" cy="4" r="3.5" fill="#10A574" />
+              <line x1="53" y1="-3" x2="62" y2="-9" stroke="#10A574" stroke-width="2" />
+              <line x1="53" y1="-1" x2="62" y2="3" stroke="#10A574" stroke-width="2" />
+              <text x="58" y="32" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">Career Twin</text>
+              <text x="58" y="50" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">&amp; Skill Graph</text>
+              <line x1="58" y1="66" x2="58" y2="112" stroke="#4D4D4D" stroke-width="1.8" />
+              <circle cx="58" cy="112" r="4" fill="#FFFFFF" stroke="#4D4D4D" stroke-width="2" />
+            </g>
+
+            <!-- 5. Orange-Red Flag -->
+            <g transform="translate(640, 20)">
+              <polygon points="0,0 132,0 120,66 -12,66" fill="#DC5828" />
+              <circle cx="58" cy="-4" r="22" fill="#FFFFFF" stroke="#DC5828" stroke-width="3" />
+              <rect x="49" y="-14" width="18" height="20" rx="2" fill="none" stroke="#DC5828" stroke-width="2" />
+              <polyline points="53,-4 57,0 64,-8" fill="none" stroke="#DC5828" stroke-width="2.2" />
+              <text x="58" y="32" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">Assessments</text>
+              <text x="58" y="50" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">&amp; Interviews</text>
+              <line x1="58" y1="66" x2="58" y2="112" stroke="#4D4D4D" stroke-width="1.8" />
+              <circle cx="58" cy="112" r="4" fill="#FFFFFF" stroke="#4D4D4D" stroke-width="2" />
+            </g>
+
+            <!-- Horizontal Track -->
+            <rect x="75" y="156" width="790" height="8" fill="#3B3B3B" rx="4" />
+
+            <!-- Car 1: Crimson -->
+            <g transform="translate(90, 126)">
+              <rect x="0" y="0" width="124" height="56" rx="6" fill="#CE234B" />
+              <rect x="12" y="11" width="20" height="15" rx="2" fill="#FFFFFF" opacity="0.9" />
+              <rect x="38" y="11" width="20" height="15" rx="2" fill="#FFFFFF" opacity="0.9" />
+              <rect x="64" y="11" width="20" height="15" rx="2" fill="#FFFFFF" opacity="0.9" />
+              <rect x="90" y="11" width="20" height="15" rx="2" fill="#FFFFFF" opacity="0.9" />
+              <circle cx="26" cy="59" r="9" fill="#2A2A2A" /><circle cx="26" cy="59" r="4" fill="#B0B0B0" />
+              <circle cx="98" cy="59" r="9" fill="#2A2A2A" /><circle cx="98" cy="59" r="4" fill="#B0B0B0" />
+            </g>
+
+            <!-- Car 2: Amber -->
+            <g transform="translate(226, 126)">
+              <rect x="0" y="0" width="124" height="56" rx="6" fill="#F2B118" />
+              <rect x="12" y="11" width="20" height="15" rx="2" fill="#FFFFFF" opacity="0.92" />
+              <rect x="38" y="11" width="20" height="15" rx="2" fill="#FFFFFF" opacity="0.92" />
+              <rect x="64" y="11" width="20" height="15" rx="2" fill="#FFFFFF" opacity="0.92" />
+              <rect x="90" y="11" width="20" height="15" rx="2" fill="#FFFFFF" opacity="0.92" />
+              <circle cx="26" cy="59" r="9" fill="#2A2A2A" /><circle cx="26" cy="59" r="4" fill="#B0B0B0" />
+              <circle cx="98" cy="59" r="9" fill="#2A2A2A" /><circle cx="98" cy="59" r="4" fill="#B0B0B0" />
+            </g>
+
+            <!-- Car 3: Emerald -->
+            <g transform="translate(362, 126)">
+              <rect x="0" y="0" width="124" height="56" rx="6" fill="#10A574" />
+              <rect x="12" y="11" width="20" height="15" rx="2" fill="#FFFFFF" opacity="0.92" />
+              <rect x="38" y="11" width="20" height="15" rx="2" fill="#FFFFFF" opacity="0.92" />
+              <rect x="64" y="11" width="20" height="15" rx="2" fill="#FFFFFF" opacity="0.92" />
+              <rect x="90" y="11" width="20" height="15" rx="2" fill="#FFFFFF" opacity="0.92" />
+              <circle cx="26" cy="59" r="9" fill="#2A2A2A" /><circle cx="26" cy="59" r="4" fill="#B0B0B0" />
+              <circle cx="98" cy="59" r="9" fill="#2A2A2A" /><circle cx="98" cy="59" r="4" fill="#B0B0B0" />
+            </g>
+
+            <!-- Car 4: Teal Blue -->
+            <g transform="translate(498, 126)">
+              <rect x="0" y="0" width="124" height="56" rx="6" fill="#176C8A" />
+              <rect x="12" y="11" width="20" height="15" rx="2" fill="#FFFFFF" opacity="0.92" />
+              <rect x="38" y="11" width="20" height="15" rx="2" fill="#FFFFFF" opacity="0.92" />
+              <rect x="64" y="11" width="20" height="15" rx="2" fill="#FFFFFF" opacity="0.92" />
+              <rect x="90" y="11" width="20" height="15" rx="2" fill="#FFFFFF" opacity="0.92" />
+              <circle cx="26" cy="59" r="9" fill="#2A2A2A" /><circle cx="26" cy="59" r="4" fill="#B0B0B0" />
+              <circle cx="98" cy="59" r="9" fill="#2A2A2A" /><circle cx="98" cy="59" r="4" fill="#B0B0B0" />
+            </g>
+
+            <!-- Car 5: Orange Red -->
+            <g transform="translate(634, 126)">
+              <rect x="0" y="0" width="124" height="56" rx="6" fill="#DC5828" />
+              <rect x="12" y="11" width="20" height="15" rx="2" fill="#FFFFFF" opacity="0.92" />
+              <rect x="38" y="11" width="20" height="15" rx="2" fill="#FFFFFF" opacity="0.92" />
+              <rect x="64" y="11" width="20" height="15" rx="2" fill="#FFFFFF" opacity="0.92" />
+              <rect x="90" y="11" width="20" height="15" rx="2" fill="#FFFFFF" opacity="0.92" />
+              <circle cx="26" cy="59" r="9" fill="#2A2A2A" /><circle cx="26" cy="59" r="4" fill="#B0B0B0" />
+              <circle cx="98" cy="59" r="9" fill="#2A2A2A" /><circle cx="98" cy="59" r="4" fill="#B0B0B0" />
+            </g>
+
+            <!-- Car 6: Engine / Career Ready Navy -->
+            <g transform="translate(770, 126)">
+              <path d="M0,6 Q0,0 6,0 L84,0 Q114,0 132,31 L138,50 Q138,56 130,56 L6,56 Q0,56 0,50 Z" fill="#184C6E" />
+              <path d="M74,8 L96,8 Q112,18 118,31 L74,31 Z" fill="#BCE0F5" />
+              <rect x="12" y="12" width="24" height="15" rx="2" fill="#FFFFFF" opacity="0.9" />
+              <rect x="42" y="12" width="24" height="15" rx="2" fill="#FFFFFF" opacity="0.9" />
+              <circle cx="28" cy="59" r="9" fill="#2A2A2A" /><circle cx="28" cy="59" r="4" fill="#B0B0B0" />
+              <circle cx="104" cy="59" r="9" fill="#2A2A2A" /><circle cx="104" cy="59" r="4" fill="#B0B0B0" />
+            </g>
+
+            <!-- Bottom Row Flags -->
+            <!-- 2. Amber Flag -->
+            <g transform="translate(226, 226)">
+              <line x1="62" y1="-32" x2="62" y2="0" stroke="#4D4D4D" stroke-width="1.8" />
+              <circle cx="62" cy="-32" r="4" fill="#FFFFFF" stroke="#4D4D4D" stroke-width="2" />
+              <polygon points="0,0 132,0 120,64 -12,64" fill="#F2B118" />
+              <text x="58" y="28" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">Skill-Gap</text>
+              <text x="58" y="46" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">Analysis</text>
+              <circle cx="58" cy="68" r="22" fill="#FFFFFF" stroke="#F2B118" stroke-width="3" />
+              <circle cx="56" cy="66" r="7" fill="none" stroke="#F2B118" stroke-width="2.2" />
+              <line x1="61" y1="71" x2="66" y2="76" stroke="#F2B118" stroke-width="2.5" />
+            </g>
+
+            <!-- 4. Teal Blue Flag -->
+            <g transform="translate(498, 226)">
+              <line x1="62" y1="-32" x2="62" y2="0" stroke="#4D4D4D" stroke-width="1.8" />
+              <circle cx="62" cy="-32" r="4" fill="#FFFFFF" stroke="#4D4D4D" stroke-width="2" />
+              <polygon points="0,0 132,0 120,64 -12,64" fill="#176C8A" />
+              <text x="58" y="28" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">AI Study</text>
+              <text x="58" y="46" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">Planner</text>
+              <circle cx="58" cy="68" r="22" fill="#FFFFFF" stroke="#176C8A" stroke-width="3" />
+              <rect x="49" y="59" width="18" height="16" rx="2" fill="none" stroke="#176C8A" stroke-width="2" />
+              <line x1="49" y1="64" x2="67" y2="64" stroke="#176C8A" stroke-width="2" />
+            </g>
+
+            <!-- 6. Navy Flag -->
+            <g transform="translate(772, 226)">
+              <line x1="62" y1="-32" x2="62" y2="0" stroke="#4D4D4D" stroke-width="1.8" />
+              <circle cx="62" cy="-32" r="4" fill="#FFFFFF" stroke="#4D4D4D" stroke-width="2" />
+              <polygon points="0,0 132,0 120,64 -12,64" fill="#184C6E" />
+              <text x="58" y="28" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">ML Career</text>
+              <text x="58" y="46" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">Readiness</text>
+              <circle cx="58" cy="68" r="22" fill="#FFFFFF" stroke="#184C6E" stroke-width="3" />
+              <path d="M51,60 H65 V66 Q65,72 58,72 Q51,72 51,66 Z" fill="none" stroke="#184C6E" stroke-width="2" />
+              <line x1="58" y1="72" x2="58" y2="77" stroke="#184C6E" stroke-width="2" />
+              <line x1="53" y1="77" x2="63" y2="77" stroke="#184C6E" stroke-width="2" />
+            </g>
+          </svg>
+        </section>
+
+        <!-- Row 3: Bottom Two Columns -->
+        <div class="bottom-two-cols">
+          <!-- Bottom Center-Left: Two Infographic Cards -->
+          <div class="infographic-stack">
+            <!-- 4-Card Infographic -->
+            <div class="white-panel four-card-panel">
+              <div class="panel-title">SkillPath AI Core Modules</div>
+              <svg width="470" height="305" viewBox="0 0 470 305" xmlns="http://www.w3.org/2000/svg">
+                <line x1="62" y1="44" x2="408" y2="44" stroke="#3D3D3D" stroke-width="2" />
+
+                <!-- Pillar 1: Coral -->
+                <g transform="translate(8, 4)">
+                  <circle cx="52" cy="40" r="31" fill="#FFFFFF" stroke="#DF6C74" stroke-width="6" />
+                  <circle cx="52" cy="40" r="23" fill="#FBF2F3" />
+                  <circle cx="46" cy="37" r="5.5" fill="none" stroke="#3A3A3A" stroke-width="2" />
+                  <circle cx="58" cy="37" r="5.5" fill="none" stroke="#3A3A3A" stroke-width="2" />
+                  <path d="M42,46 Q52,52 62,46" fill="none" stroke="#3A3A3A" stroke-width="2" />
+                  <line x1="52" y1="71" x2="52" y2="92" stroke="#3D3D3D" stroke-width="1.8" />
+                  <rect x="0" y="92" width="104" height="198" rx="14" fill="#EC858C" stroke="#2F2F2F" stroke-width="1.8" />
+                  <text x="52" y="122" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#181818">Career</text>
+                  <text x="52" y="140" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#181818">Twin</text>
+                  <text x="52" y="168" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#1F1F1F">4-factor score,</text>
+                  <text x="52" y="186" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#1F1F1F">weeks-to-hire</text>
+                  <text x="52" y="204" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#1F1F1F">&amp; interactive</text>
+                  <text x="52" y="222" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#1F1F1F">dependency</text>
+                  <text x="52" y="240" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#1F1F1F">skill graph</text>
+                </g>
+
+                <!-- Pillar 2: Cyan -->
+                <g transform="translate(124, 4)">
+                  <circle cx="52" cy="40" r="31" fill="#FFFFFF" stroke="#5CB7C7" stroke-width="6" />
+                  <circle cx="52" cy="40" r="23" fill="#EEF8FA" />
+                  <circle cx="52" cy="40" r="10" fill="none" stroke="#3A3A3A" stroke-width="2" />
+                  <circle cx="52" cy="40" r="4" fill="#3A3A3A" />
+                  <line x1="52" y1="71" x2="52" y2="92" stroke="#3D3D3D" stroke-width="1.8" />
+                  <rect x="0" y="92" width="104" height="198" rx="14" fill="#6AC3D1" stroke="#2F2F2F" stroke-width="1.8" />
+                  <text x="52" y="122" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#181818">Gap &amp; Study</text>
+                  <text x="52" y="140" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#181818">Planner</text>
+                  <text x="52" y="168" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#1F1F1F">Weighted</text>
+                  <text x="52" y="186" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#1F1F1F">evidence (1.0/</text>
+                  <text x="52" y="204" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#1F1F1F">0.5/0.3) &amp;</text>
+                  <text x="52" y="222" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#1F1F1F">topological</text>
+                  <text x="52" y="240" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#1F1F1F">daily tasks</text>
+                </g>
+
+                <!-- Pillar 3: Orange -->
+                <g transform="translate(240, 4)">
+                  <circle cx="52" cy="40" r="31" fill="#FFFFFF" stroke="#F0A554" stroke-width="6" />
+                  <circle cx="52" cy="40" r="23" fill="#FDF5EB" />
+                  <rect x="40" y="31" width="24" height="16" rx="4" fill="none" stroke="#3A3A3A" stroke-width="2" />
+                  <line x1="45" y1="37" x2="59" y2="37" stroke="#3A3A3A" stroke-width="1.8" />
+                  <line x1="45" y1="42" x2="54" y2="42" stroke="#3A3A3A" stroke-width="1.8" />
+                  <line x1="52" y1="71" x2="52" y2="92" stroke="#3D3D3D" stroke-width="1.8" />
+                  <rect x="0" y="92" width="104" height="198" rx="14" fill="#F2AE63" stroke="#2F2F2F" stroke-width="1.8" />
+                  <text x="52" y="122" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#181818">RAG AI</text>
+                  <text x="52" y="140" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#181818">Mentor</text>
+                  <text x="52" y="168" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#1F1F1F">PDF &amp; TXT</text>
+                  <text x="52" y="186" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#1F1F1F">chunk indexing</text>
+                  <text x="52" y="204" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#1F1F1F">with source</text>
+                  <text x="52" y="222" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#1F1F1F">citations &amp;</text>
+                  <text x="52" y="240" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#1F1F1F">twin context</text>
+                </g>
+
+                <!-- Pillar 4: Gold -->
+                <g transform="translate(356, 4)">
+                  <circle cx="52" cy="40" r="31" fill="#FFFFFF" stroke="#E4B84A" stroke-width="6" />
+                  <circle cx="52" cy="40" r="23" fill="#FCF7E8" />
+                  <polyline points="45,35 39,40 45,45" fill="none" stroke="#3A3A3A" stroke-width="2" />
+                  <polyline points="59,35 65,40 59,45" fill="none" stroke="#3A3A3A" stroke-width="2" />
+                  <line x1="54" y1="33" x2="50" y2="47" stroke="#3A3A3A" stroke-width="2" />
+                  <line x1="52" y1="71" x2="52" y2="92" stroke="#3D3D3D" stroke-width="1.8" />
+                  <rect x="0" y="92" width="104" height="198" rx="14" fill="#EBBE57" stroke="#2F2F2F" stroke-width="1.8" />
+                  <text x="52" y="122" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#181818">Adaptive</text>
+                  <text x="52" y="140" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#181818">Mock &amp; Quiz</text>
+                  <text x="52" y="168" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#1F1F1F">Proctoring,</text>
+                  <text x="52" y="186" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#1F1F1F">code tests,</text>
+                  <text x="52" y="204" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#1F1F1F">rubric grading</text>
+                  <text x="52" y="222" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#1F1F1F">&amp; &lt;60%</text>
+                  <text x="52" y="240" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#1F1F1F">remediation</text>
+                </g>
+              </svg>
+            </div>
+
+            <!-- Route / Feedback Loop Illustration -->
+            <div class="white-panel route-panel">
+              <svg width="470" height="226" viewBox="0 0 470 226" xmlns="http://www.w3.org/2000/svg">
+                <!-- Curved dashed route -->
+                <path d="M44,162 C100,158 106,56 174,64 C244,72 248,154 316,144 C358,138 368,66 418,52" fill="none" stroke="#8FB8AA" stroke-width="4" stroke-dasharray="8,6" />
+
+                <!-- Title -->
+                <text x="192" y="122" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#123F36" letter-spacing="0.5">ADAPTIVE LEARNING</text>
+                <text x="192" y="140" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#123F36" letter-spacing="0.5">FEEDBACK LOOP</text>
+
+                <!-- Node 1 -->
+                <circle cx="44" cy="162" r="16" fill="#123F36" />
+                <text x="44" y="167" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" font-weight="700" fill="#FFFFFF">1</text>
+                <text x="54" y="196" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#333333">Resume Scan</text>
+
+                <!-- Node 2 -->
+                <circle cx="164" cy="64" r="16" fill="#E3B341" />
+                <text x="164" y="69" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" font-weight="700" fill="#123F36">2</text>
+                <text x="164" y="34" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#333333">Gap Diagnosis</text>
+
+                <!-- Node 3 -->
+                <circle cx="294" cy="146" r="16" fill="#176C8A" />
+                <text x="294" y="151" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" font-weight="700" fill="#FFFFFF">3</text>
+                <text x="294" y="182" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#333333">Study + Quiz Sync</text>
+
+                <!-- Node 4 -->
+                <circle cx="418" cy="52" r="19" fill="#10A574" />
+                <polyline points="409,52 415,59 427,45" fill="none" stroke="#FFFFFF" stroke-width="3" />
+                <text x="415" y="92" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#123F36">Job Ready</text>
+                <text x="415" y="109" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#4B665D">+25 XP &amp; Twin Sync</text>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Bottom Right: Conclusion & Acknowledgement -->
+          <div class="conclusion-ack-col">
+            <!-- Conclusion -->
+            <section class="section-block">
+              <div class="pill-header">Conclusion</div>
+              <p class="body-text">
+                SkillPath AI successfully fulfills the objective of bridging student competencies with industry hiring standards through data-driven intelligence. By combining weighted skill-gap detection, prerequisite-aware study planning, RAG mentorship, and adaptive mock interviews in a cohesive JavaScript + Python ML architecture, the platform provides actionable career guidance and measurable readiness growth.
+              </p>
+            </section>
+
+            <!-- Acknowledgement -->
+            <section class="section-block">
+              <div class="pill-header">Acknowledgement</div>
+              <p class="body-text">
+                We would like to express our sincere gratitude to our Project Guide, Project Incharge, Project Coordinator, and Head of Department for their valuable guidance, support, and encouragement throughout the completion of this project.
+              </p>
+            </section>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

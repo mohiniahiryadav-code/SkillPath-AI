@@ -1,0 +1,1089 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SkillPath AI – Technical Project Poster</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    @page {
+      size: 1800px 1200px;
+      margin: 0;
+    }
+
+    html, body {
+      width: 1800px;
+      height: 1200px;
+      background-color: #FFFFFF;
+      font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+      color: #1A2332;
+      overflow: hidden;
+    }
+
+    .poster {
+      width: 1800px;
+      height: 1200px;
+      background-color: #FFFFFF;
+      padding: 16px 22px 16px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* TOP HEADER */
+    .top-header {
+      display: grid;
+      grid-template-columns: 470px 1fr 290px;
+      align-items: center;
+      gap: 16px;
+      padding-bottom: 10px;
+      border-bottom: 2.5px solid #23537D;
+      flex-shrink: 0;
+    }
+
+    .team-box {
+      background-color: #EEF5FC;
+      border: 1.8px solid #4F7FA8;
+      border-radius: 10px;
+      padding: 8px 14px;
+      line-height: 1.35;
+    }
+
+    .team-dept {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: #164470;
+    }
+
+    .team-guide {
+      font-size: 14px;
+      font-weight: 700;
+      color: #1A2332;
+      margin-top: 1px;
+    }
+
+    .team-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: #164470;
+      margin-top: 2px;
+    }
+
+    .team-members {
+      font-size: 12.8px;
+      font-weight: 600;
+      color: #1F2937;
+    }
+
+    .title-center {
+      text-align: center;
+    }
+
+    .main-title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 46px;
+      font-weight: 800;
+      color: #16426E;
+      letter-spacing: 1px;
+      line-height: 1.05;
+    }
+
+    .main-subtitle {
+      font-size: 19px;
+      font-weight: 700;
+      color: #1E293B;
+      margin-top: 4px;
+    }
+
+    .header-right-spacer {
+      height: 68px;
+      border-left: 1.5px solid #94A3B8;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding-left: 14px;
+      color: #334155;
+      font-size: 12.5px;
+      line-height: 1.4;
+    }
+
+    .header-right-spacer strong {
+      color: #16426E;
+      font-size: 13.5px;
+    }
+
+    /* MAIN 3-COLUMN BODY */
+    .body-grid {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 405px 1fr 560px;
+      gap: 14px;
+      min-height: 0;
+    }
+
+    .col {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-height: 0;
+    }
+
+    /* CARD CONTAINER */
+    .card {
+      border: 1.6px solid #5B82A6;
+      border-radius: 7px;
+      background-color: #FFFFFF;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .card-header {
+      background-color: #16426E;
+      color: #FFFFFF;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      padding: 5px 12px;
+      text-transform: uppercase;
+      flex-shrink: 0;
+    }
+
+    .card-body {
+      padding: 9px 12px;
+      font-size: 13px;
+      line-height: 1.38;
+      color: #1E293B;
+      flex: 1;
+    }
+
+    /* TYPOGRAPHY INSIDE CARDS */
+    .prose {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 13.5px;
+      line-height: 1.42;
+      color: #1E293B;
+    }
+
+    .bullet-items {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .bullet-items li {
+      position: relative;
+      padding-left: 15px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 13px;
+      line-height: 1.36;
+      color: #1E293B;
+    }
+
+    .bullet-items li::before {
+      content: "▪";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: #16426E;
+      font-size: 14px;
+      line-height: 1.25;
+    }
+
+    /* 4. METHODOLOGY */
+    .method-card {
+      flex: 1;
+    }
+
+    .method-steps {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 100%;
+      gap: 6px;
+    }
+
+    .method-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      position: relative;
+    }
+
+    .method-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 6px;
+      border: 1.5px solid #4F7FA8;
+      background-color: #F0F6FC;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .method-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 5px;
+      background-color: #16426E;
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .method-box {
+      flex: 1;
+      border: 1.2px solid #93B2CE;
+      background-color: #F8FBFE;
+      border-radius: 6px;
+      padding: 5px 9px;
+    }
+
+    .method-box-title {
+      font-size: 12.8px;
+      font-weight: 700;
+      color: #16426E;
+    }
+
+    .method-box-desc {
+      font-size: 11.5px;
+      color: #334155;
+      line-height: 1.26;
+    }
+
+    /* CENTER COLUMN */
+    .arch-card {
+      height: 282px;
+      flex-shrink: 0;
+    }
+
+    .modules-card {
+      flex: 1;
+      min-height: 0;
+    }
+
+    .modules-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: repeat(2, 1fr);
+      gap: 9px;
+      height: 100%;
+    }
+
+    .mini-module {
+      border: 1.2px solid #8EB0CE;
+      border-radius: 6px;
+      background-color: #FAFBFD;
+      padding: 6px 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .mini-title {
+      font-size: 12.2px;
+      font-weight: 700;
+      color: #16426E;
+      border-bottom: 1px solid #D6E3F0;
+      padding-bottom: 2px;
+    }
+
+    .mini-screen {
+      border: 1px solid #CBD5E1;
+      border-radius: 4px;
+      background-color: #FFFFFF;
+      flex: 1;
+      min-height: 120px;
+      display: flex;
+      overflow: hidden;
+    }
+
+    .mini-sidebar {
+      width: 62px;
+      background-color: #EFF5FB;
+      border-right: 1px solid #DCE6F2;
+      padding: 7px 5px;
+      font-size: 8.5px;
+      color: #334155;
+      line-height: 1.55;
+    }
+
+    .mini-sidebar strong {
+      display: block;
+      color: #16426E;
+      font-size: 9px;
+      margin-bottom: 4px;
+    }
+
+    .mini-main {
+      flex: 1;
+      padding: 8px 9px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      font-size: 9.5px;
+      color: #1E293B;
+    }
+
+    .mini-bullets {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 4.5px;
+      margin-top: 4px;
+    }
+
+    .mini-bullets li {
+      font-size: 11.8px;
+      line-height: 1.3;
+      padding-left: 12px;
+      position: relative;
+      color: #1E293B;
+    }
+
+    .mini-bullets li::before {
+      content: "•";
+      position: absolute;
+      left: 1px;
+      color: #16426E;
+      font-weight: 700;
+    }
+
+    .workflow-card {
+      height: 162px;
+      flex-shrink: 0;
+    }
+
+    /* RIGHT COLUMN */
+    .tech-card {
+      flex-shrink: 0;
+    }
+
+    .tech-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11.8px;
+    }
+
+    .tech-table th {
+      background-color: #E7F0F9;
+      color: #16426E;
+      font-weight: 700;
+      text-align: left;
+      padding: 4px 7px;
+      border: 1px solid #B7CEE3;
+    }
+
+    .tech-table td {
+      padding: 4px 7px;
+      border: 1px solid #CBDCEB;
+      color: #1E293B;
+      line-height: 1.24;
+    }
+
+    .tech-table td:first-child {
+      font-weight: 700;
+      color: #0F2E4D;
+      width: 96px;
+    }
+
+    .tech-table td:nth-child(2) {
+      font-weight: 600;
+      width: 168px;
+    }
+
+    .dfd-card {
+      height: 205px;
+      flex-shrink: 0;
+    }
+
+    .eval-card {
+      height: 365px;
+      flex-shrink: 0;
+    }
+
+    .eval-top {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .eval-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 10.8px;
+    }
+
+    .eval-table th {
+      background-color: #E7F0F9;
+      color: #16426E;
+      text-align: left;
+      padding: 3.5px 6px;
+      border: 1px solid #B7CEE3;
+    }
+
+    .eval-table td {
+      padding: 3.5px 6px;
+      border: 1px solid #CBDCEB;
+      line-height: 1.22;
+    }
+
+    .eval-table td:first-child {
+      font-weight: 700;
+      width: 112px;
+    }
+
+    .eval-bottom-charts {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .bottom-right-split {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      min-height: 0;
+    }
+
+    .caption {
+      text-align: center;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #1E293B;
+      margin-top: 2px;
+    }
+
+    .badge-pill {
+      display: inline-block;
+      background-color: #16426E;
+      color: #FFFFFF;
+      font-size: 7.5px;
+      font-weight: 700;
+      padding: 1.5px 5px;
+      border-radius: 3px;
+    }
+
+    .tag-row {
+      display: flex;
+      gap: 3px;
+      flex-wrap: wrap;
+    }
+
+    .tag-chip {
+      background-color: #E8F1FA;
+      border: 1px solid #9BC0E2;
+      color: #16426E;
+      font-size: 7.2px;
+      font-weight: 700;
+      padding: 1px 4px;
+      border-radius: 3px;
+    }
+  </style>
+</head>
+<body>
+  <div class="poster">
+    <!-- TOP HEADER -->
+    <header class="top-header">
+      <div class="team-box">
+        <div class="team-dept">CSIT Department</div>
+        <div class="team-guide">Project Guide – Prof. Nidhi Nigam</div>
+        <div class="team-label">Group Members (G17 – Team Alpha):</div>
+        <div class="team-members">Mohini Yadav | Mitali Rajput | Mrigisha Verma | Niharika Solanki</div>
+      </div>
+
+      <div class="title-center">
+        <h1 class="main-title">SKILL PATH AI</h1>
+        <p class="main-subtitle">AI-Powered Personalized Learning &amp; Career Skill-Gap Platform</p>
+      </div>
+
+      <div class="header-right-spacer">
+        <div><strong>Acropolis Institute of Technology &amp; Research, Indore</strong></div>
+        <div>Stack: MERN (React 19, Express 5, MongoDB) + FastAPI ML</div>
+        <div>Session: July – Dec 2026</div>
+      </div>
+    </header>
+
+    <!-- 3-COLUMN BODY -->
+    <div class="body-grid">
+      <!-- LEFT COLUMN (1 to 4) -->
+      <div class="col">
+        <!-- 1. ABSTRACT -->
+        <section class="card">
+          <div class="card-header">1. Abstract</div>
+          <div class="card-body">
+            <p class="prose">
+              SkillPath AI is a unified, AI-powered personalized learning and career readiness platform. It integrates PDF resume skill extraction, a Digital Career Twin with a 4-factor cognitive matrix, evidence-weighted skill-gap analysis, a topological AI Study Planner, proctored assessments, adaptive mock interviews, and a document-grounded RAG AI Mentor in a closed feedback loop.
+            </p>
+          </div>
+        </section>
+
+        <!-- 2. PROBLEM STATEMENT -->
+        <section class="card">
+          <div class="card-header">2. Problem Statement</div>
+          <div class="card-body">
+            <p class="prose">
+              Students typically rely on disconnected platforms for resume checks, skill tracking, coding quizzes, and interview practice without knowing their true skill gaps for a target role. Unverified resume claims and generic tutorials cause fragmented, time-consuming, and poorly targeted career preparation.
+            </p>
+          </div>
+        </section>
+
+        <!-- 3. OBJECTIVES -->
+        <section class="card">
+          <div class="card-header">3. Objectives</div>
+          <div class="card-body">
+            <ul class="bullet-items">
+              <li>Build a Digital Career Twin modeling technical, practical, interview, and consistency factors.</li>
+              <li>Compute evidence-aware skill gaps using source provenance weights (1.0 / 0.5 / 0.3) vs target roles.</li>
+              <li>Generate prerequisite-ordered AI Study Planners and adaptive learning roadmaps.</li>
+              <li>Deliver proctored adaptive assessments, mock interviews, and a RAG-based AI Career Mentor.</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- 4. METHODOLOGY -->
+        <section class="card method-card">
+          <div class="card-header">4. Methodology</div>
+          <div class="card-body">
+            <div class="method-steps">
+              <div class="method-row">
+                <div class="method-icon">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#16426E" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="2"/><line x1="8" y1="8" x2="16" y2="8"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="8" y1="16" x2="12" y2="16"/></svg>
+                </div>
+                <div class="method-num">1</div>
+                <div class="method-box">
+                  <div class="method-box-title">Requirements Analysis</div>
+                  <div class="method-box-desc">Define role skill taxonomy, prerequisites, and source provenance weights.</div>
+                </div>
+              </div>
+
+              <div class="method-row">
+                <div class="method-icon">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#16426E" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="8.5" y="14" width="7" height="7" rx="1"/><line x1="6.5" y1="10" x2="12" y2="14"/><line x1="17.5" y1="10" x2="12" y2="14"/></svg>
+                </div>
+                <div class="method-num">2</div>
+                <div class="method-box">
+                  <div class="method-box-title">System Design</div>
+                  <div class="method-box-desc">Design MERN + FastAPI ML architecture, MongoDB schemas &amp; feedback sync.</div>
+                </div>
+              </div>
+
+              <div class="method-row">
+                <div class="method-icon">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#16426E" stroke-width="2"><polyline points="8 7 3 12 8 17"/><polyline points="16 7 21 12 16 17"/><line x1="14" y1="4" x2="10" y2="20"/></svg>
+                </div>
+                <div class="method-num">3</div>
+                <div class="method-box">
+                  <div class="method-box-title">Implementation</div>
+                  <div class="method-box-desc">Build React 19 UI, Express 5 REST APIs, RAG Mentor, Study Planner &amp; ML service.</div>
+                </div>
+              </div>
+
+              <div class="method-row">
+                <div class="method-icon">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#16426E" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+                </div>
+                <div class="method-num">4</div>
+                <div class="method-box">
+                  <div class="method-box-title">Testing &amp; Evaluation</div>
+                  <div class="method-box-desc">Verify APIs, PDF extraction, and learning loops across 40 Vitest suites.</div>
+                </div>
+              </div>
+
+              <div class="method-row">
+                <div class="method-icon">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#16426E" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+                </div>
+                <div class="method-num">5</div>
+                <div class="method-box">
+                  <div class="method-box-title">Deployment</div>
+                  <div class="method-box-desc">Containerize services with Docker &amp; configure Render/Vercel deployment.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- CENTER COLUMN (5 to 7) -->
+      <div class="col">
+        <!-- 5. SYSTEM ARCHITECTURE -->
+        <section class="card arch-card">
+          <div class="card-header">5. System Architecture</div>
+          <div class="card-body" style="padding: 8px 10px 4px 10px; display: flex; flex-direction: column; justify-content: space-between;">
+            <svg width="735" height="212" viewBox="0 0 735 212" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <marker id="arr" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+                  <polygon points="0 0, 7 3.5, 0 7" fill="#16426E" />
+                </marker>
+                <marker id="arrL" markerWidth="7" markerHeight="7" refX="1" refY="3.5" orient="auto">
+                  <polygon points="7 0, 0 3.5, 7 7" fill="#16426E" />
+                </marker>
+              </defs>
+
+              <!-- Users Box -->
+              <rect x="6" y="10" width="112" height="192" rx="8" fill="#F8FBFE" stroke="#4F7FA8" stroke-width="1.6" />
+              <text x="62" y="28" text-anchor="middle" font-size="13" font-weight="700" fill="#16426E">Users</text>
+              <line x1="16" y1="34" x2="108" y2="34" stroke="#D1E1F0" />
+
+              <circle cx="62" cy="53" r="9" fill="#E3EFFA" stroke="#16426E" stroke-width="1.5" />
+              <path d="M49,72 Q62,63 75,72" fill="none" stroke="#16426E" stroke-width="1.5" />
+              <text x="62" y="84" text-anchor="middle" font-size="11.2" font-weight="600" fill="#1E293B">Student</text>
+
+              <circle cx="62" cy="105" r="9" fill="#E3EFFA" stroke="#16426E" stroke-width="1.5" />
+              <path d="M49,124 Q62,115 75,124" fill="none" stroke="#16426E" stroke-width="1.5" />
+              <text x="62" y="136" text-anchor="middle" font-size="11.2" font-weight="600" fill="#1E293B">Alumni</text>
+
+              <circle cx="62" cy="157" r="9" fill="#E3EFFA" stroke="#16426E" stroke-width="1.5" />
+              <path d="M49,176 Q62,167 75,176" fill="none" stroke="#16426E" stroke-width="1.5" />
+              <text x="62" y="188" text-anchor="middle" font-size="11.2" font-weight="600" fill="#1E293B">Admin</text>
+
+              <!-- Arrow Users <-> App Layer -->
+              <line x1="120" y1="104" x2="152" y2="104" stroke="#16426E" stroke-width="1.8" marker-start="url(#arrL)" marker-end="url(#arr)" />
+
+              <!-- Application Layer Box -->
+              <rect x="155" y="10" width="424" height="192" rx="8" fill="#F8FBFE" stroke="#4F7FA8" stroke-width="1.6" />
+              <text x="367" y="29" text-anchor="middle" font-size="13" font-weight="700" fill="#16426E">Application Layer</text>
+
+              <!-- Frontend Box -->
+              <rect x="172" y="42" width="176" height="58" rx="6" fill="#FFFFFF" stroke="#5B82A6" stroke-width="1.4" />
+              <circle cx="195" cy="71" r="13" fill="#E3F2FD" stroke="#0284C7" stroke-width="1.4" />
+              <circle cx="195" cy="71" r="3" fill="#0284C7" />
+              <ellipse cx="195" cy="71" rx="10" ry="4" fill="none" stroke="#0284C7" stroke-width="1.2" transform="rotate(30 195 71)" />
+              <ellipse cx="195" cy="71" rx="10" ry="4" fill="none" stroke="#0284C7" stroke-width="1.2" transform="rotate(-30 195 71)" />
+              <text x="278" y="66" text-anchor="middle" font-size="12" font-weight="700" fill="#0F2E4D">Frontend</text>
+              <text x="278" y="83" text-anchor="middle" font-size="10.8" fill="#334155">(React 19 + Vite)</text>
+
+              <!-- Arrow Frontend <-> Backend -->
+              <line x1="350" y1="71" x2="386" y2="71" stroke="#16426E" stroke-width="1.6" marker-start="url(#arrL)" marker-end="url(#arr)" />
+
+              <!-- Backend Box -->
+              <rect x="389" y="42" width="174" height="58" rx="6" fill="#FFFFFF" stroke="#5B82A6" stroke-width="1.4" />
+              <circle cx="412" cy="71" r="13" fill="#E6F4EA" stroke="#0D9488" stroke-width="1.4" />
+              <polygon points="410,63 417,71 412,71 414,79 406,71 411,71" fill="#0D9488" />
+              <text x="494" y="66" text-anchor="middle" font-size="12" font-weight="700" fill="#0F2E4D">Backend API</text>
+              <text x="494" y="83" text-anchor="middle" font-size="10.8" fill="#334155">(Node + Express 5)</text>
+
+              <!-- Connectors down from Backend -->
+              <line x1="476" y1="100" x2="476" y2="114" stroke="#16426E" stroke-width="1.5" />
+              <line x1="232" y1="114" x2="508" y2="114" stroke="#16426E" stroke-width="1.5" />
+              <line x1="232" y1="114" x2="232" y2="128" stroke="#16426E" stroke-width="1.5" marker-end="url(#arr)" />
+              <line x1="368" y1="114" x2="368" y2="128" stroke="#16426E" stroke-width="1.5" marker-end="url(#arr)" />
+              <line x1="508" y1="114" x2="508" y2="128" stroke="#16426E" stroke-width="1.5" marker-end="url(#arr)" />
+
+              <!-- 3 Service Boxes -->
+              <rect x="170" y="130" width="124" height="60" rx="6" fill="#FFFFFF" stroke="#5B82A6" stroke-width="1.4" />
+              <text x="232" y="152" text-anchor="middle" font-size="11.2" font-weight="700" fill="#0F2E4D">ML Service</text>
+              <text x="232" y="168" text-anchor="middle" font-size="10.2" fill="#334155">(Python FastAPI</text>
+              <text x="232" y="181" text-anchor="middle" font-size="10.2" fill="#334155">+ Scikit-learn)</text>
+
+              <rect x="304" y="130" width="128" height="60" rx="6" fill="#FFFFFF" stroke="#5B82A6" stroke-width="1.4" />
+              <text x="368" y="152" text-anchor="middle" font-size="11.2" font-weight="700" fill="#0F2E4D">RAG &amp; Planner</text>
+              <text x="368" y="168" text-anchor="middle" font-size="10.2" fill="#334155">(Career Twin, Gaps,</text>
+              <text x="368" y="181" text-anchor="middle" font-size="10.2" fill="#334155">StudyPlan &amp; Mentor)</text>
+
+              <rect x="442" y="130" width="124" height="60" rx="6" fill="#FFFFFF" stroke="#5B82A6" stroke-width="1.4" />
+              <text x="504" y="152" text-anchor="middle" font-size="11.2" font-weight="700" fill="#0F2E4D">Eval &amp; Proctor</text>
+              <text x="504" y="168" text-anchor="middle" font-size="10.2" fill="#334155">(Adaptive Quizzes &amp;</text>
+              <text x="504" y="181" text-anchor="middle" font-size="10.2" fill="#334155">Mock Interviews)</text>
+
+              <!-- Arrow Backend <-> Database -->
+              <line x1="581" y1="71" x2="608" y2="71" stroke="#16426E" stroke-width="1.8" marker-start="url(#arrL)" marker-end="url(#arr)" />
+
+              <!-- Database Layer Box -->
+              <rect x="611" y="10" width="118" height="192" rx="8" fill="#F8FBFE" stroke="#4F7FA8" stroke-width="1.6" />
+              <text x="670" y="29" text-anchor="middle" font-size="13" font-weight="700" fill="#16426E">Database</text>
+              <text x="670" y="44" text-anchor="middle" font-size="12" font-weight="700" fill="#16426E">Layer</text>
+
+              <!-- Cylinder Icon -->
+              <ellipse cx="670" cy="78" rx="28" ry="9" fill="#DCEBFB" stroke="#16426E" stroke-width="1.5" />
+              <path d="M642,78 V124 A28,9 0 0,0 698,124 V78" fill="#EFF6FD" stroke="#16426E" stroke-width="1.5" />
+              <ellipse cx="670" cy="78" rx="28" ry="9" fill="#DCEBFB" stroke="#16426E" stroke-width="1.5" />
+              <path d="M642,94 A28,9 0 0,0 698,94" fill="none" stroke="#16426E" stroke-width="1.2" />
+              <path d="M642,109 A28,9 0 0,0 698,109" fill="none" stroke="#16426E" stroke-width="1.2" />
+
+              <text x="670" y="152" text-anchor="middle" font-size="12" font-weight="700" fill="#0F2E4D">MongoDB</text>
+              <text x="670" y="168" text-anchor="middle" font-size="10" fill="#334155">(Mongoose ODM)</text>
+              <text x="670" y="184" text-anchor="middle" font-size="9.5" fill="#475569">Profiles, Plans &amp; Logs</text>
+            </svg>
+            <div class="caption">Fig. 1 System Architecture of SkillPath AI</div>
+          </div>
+        </section>
+
+        <!-- 6. CORE MODULES -->
+        <section class="card modules-card">
+          <div class="card-header">6. Core Modules</div>
+          <div class="card-body" style="padding: 8px 10px;">
+            <div class="modules-grid">
+              <!-- 6.1 -->
+              <div class="mini-module">
+                <div class="mini-title">6.1 Digital Career Twin</div>
+                <div class="mini-screen">
+                  <div class="mini-sidebar"><strong>SkillPath</strong>Dashboard<br/>Target Role<br/>Skill Graph<br/>Simulator</div>
+                  <div class="mini-main">
+                    <div style="font-weight:700;color:#16426E;">Career Twin Matrix</div>
+                    <div style="background:#EFF5FB;padding:3px 4px;border-radius:3px;">
+                      <div>Readiness: <strong>78%</strong> | 5 wks</div>
+                      <div style="height:4px;background:#CBD5E1;border-radius:2px;margin-top:2px;"><div style="width:78%;height:4px;background:#16426E;border-radius:2px;"></div></div>
+                    </div>
+                    <div class="tag-row"><span class="tag-chip">Foundational</span><span class="tag-chip">Advanced</span></div>
+                  </div>
+                </div>
+                <ul class="mini-bullets">
+                  <li>4-factor cognitive &amp; readiness index</li>
+                  <li>Interactive SkillGraph dependency tree</li>
+                  <li>What-If readiness simulator</li>
+                </ul>
+              </div>
+
+              <!-- 6.2 -->
+              <div class="mini-module">
+                <div class="mini-title">6.2 Skill-Gap &amp; Resume NLP</div>
+                <div class="mini-screen">
+                  <div class="mini-sidebar"><strong>SkillPath</strong>Resume<br/>Skill Gaps<br/>Profile</div>
+                  <div class="mini-main">
+                    <div style="font-weight:700;color:#16426E;">Evidence Gap Engine</div>
+                    <div style="font-size:7.6px;color:#334155;">Weights: Assess 1.0 | Self 0.5 | Resume 0.3</div>
+                    <div class="tag-row"><span class="tag-chip">HIGH Gap</span><span class="tag-chip">MED Gap</span><span class="tag-chip">Hours Est.</span></div>
+                    <span class="badge-pill">Extract PDF Skills</span>
+                  </div>
+                </div>
+                <ul class="mini-bullets">
+                  <li>PDF resume parsing &amp; alias matching</li>
+                  <li>Source-weighted gap calculation</li>
+                  <li>High/Med/Low priority &amp; hours to close</li>
+                </ul>
+              </div>
+
+              <!-- 6.3 -->
+              <div class="mini-module">
+                <div class="mini-title">6.3 AI Study Planner</div>
+                <div class="mini-screen">
+                  <div class="mini-sidebar"><strong>SkillPath</strong>Planner<br/>Roadmap<br/>Projects</div>
+                  <div class="mini-main">
+                    <div style="font-weight:700;color:#16426E;">Topological Schedule</div>
+                    <div style="background:#F0FDF4;border:1px solid #BBF7D0;padding:2px 4px;border-radius:3px;font-size:7.6px;">Day 1: React Hooks [LEARN] ✓ +25 XP</div>
+                    <div style="background:#EFF5FB;padding:2px 4px;border-radius:3px;font-size:7.6px;">Day 2: Node Auth [ASSESS]</div>
+                  </div>
+                </div>
+                <ul class="mini-bullets">
+                  <li>Prerequisite-sorted daily study tasks</li>
+                  <li>Bidirectional Learning Path &amp; XP sync</li>
+                  <li>Auto remediation labs if score &lt;60%</li>
+                </ul>
+              </div>
+
+              <!-- 6.4 -->
+              <div class="mini-module">
+                <div class="mini-title">6.4 Proctored Assessments</div>
+                <div class="mini-screen">
+                  <div class="mini-sidebar"><strong>SkillPath</strong>Quiz<br/>Proctor<br/>Admin Log</div>
+                  <div class="mini-main">
+                    <div style="font-weight:700;color:#16426E;">Adaptive Quiz Engine</div>
+                    <div style="font-size:7.5px;">Difficulty: EASY ↔ MED ↔ HARD</div>
+                    <div style="display:flex;gap:4px;align-items:center;">
+                      <span class="badge-pill">Webcam Active</span>
+                      <span style="font-size:7.5px;color:#B91C1C;font-weight:700;">Tab Monitor</span>
+                    </div>
+                  </div>
+                </div>
+                <ul class="mini-bullets">
+                  <li>Dynamic difficulty-weighted scoring</li>
+                  <li>Webcam, tab-switch &amp; blur tracking</li>
+                  <li>Admin proctoring incident review</li>
+                </ul>
+              </div>
+
+              <!-- 6.5 -->
+              <div class="mini-module">
+                <div class="mini-title">6.5 RAG AI Career Mentor</div>
+                <div class="mini-screen">
+                  <div class="mini-sidebar"><strong>SkillPath</strong>AI Mentor<br/>Upload Doc<br/>History</div>
+                  <div class="mini-main">
+                    <div style="font-weight:700;color:#16426E;">Grounded Syllabus Chat</div>
+                    <div style="background:#EFF5FB;padding:3px 4px;border-radius:3px;font-size:7.4px;">"How to close Node.js gap?"</div>
+                    <div class="tag-row"><span class="tag-chip">Syllabus.pdf</span><span class="tag-chip">Career Twin</span></div>
+                  </div>
+                </div>
+                <ul class="mini-bullets">
+                  <li>PDF/TXT chunking (450-char overlap)</li>
+                  <li>Keyword retrieval + Twin context</li>
+                  <li>Cited answers &amp; chat history</li>
+                </ul>
+              </div>
+
+              <!-- 6.6 -->
+              <div class="mini-module">
+                <div class="mini-title">6.6 Adaptive Mock Interviews</div>
+                <div class="mini-screen">
+                  <div class="mini-sidebar"><strong>SkillPath</strong>Interview<br/>Bank<br/>Network</div>
+                  <div class="mini-main">
+                    <div style="font-weight:700;color:#16426E;">Company &amp; Gap Practice</div>
+                    <div class="tag-row"><span class="tag-chip">TCS MERN</span><span class="tag-chip">Code Test</span><span class="tag-chip">Follow-up</span></div>
+                    <div style="font-size:7.5px;color:#334155;">Rubric + Alumni Mentorship</div>
+                  </div>
+                </div>
+                <ul class="mini-bullets">
+                  <li>Company, Skill-Gap &amp; Adaptive modes</li>
+                  <li>Rubric scoring &amp; code test runner</li>
+                  <li>Follow-ups &amp; alumni network links</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- RIGHT COLUMN (7 to 11) -->
+      <div class="col">
+        <!-- 7. TECHNOLOGY STACK -->
+        <section class="card tech-card">
+          <div class="card-header">7. Technology Stack</div>
+          <div class="card-body" style="padding: 7px 9px;">
+            <table class="tech-table">
+              <thead>
+                <tr>
+                  <th>Component</th>
+                  <th>Technology</th>
+                  <th>Purpose</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Frontend</td>
+                  <td>React 19, Vite, Tailwind v4</td>
+                  <td>Responsive SPA, Recharts &amp; Skill Graph</td>
+                </tr>
+                <tr>
+                  <td>Backend</td>
+                  <td>Node.js, Express 5 (ESM)</td>
+                  <td>REST APIs, JWT auth &amp; feedback loops</td>
+                </tr>
+                <tr>
+                  <td>Database</td>
+                  <td>MongoDB (Mongoose)</td>
+                  <td>Profiles, plans, attempts &amp; RAG chunks</td>
+                </tr>
+                <tr>
+                  <td>ML Service</td>
+                  <td>Python, FastAPI, Scikit-learn</td>
+                  <td>Mastery prediction &amp; skill recommendations</td>
+                </tr>
+                <tr>
+                  <td>NLP / RAG</td>
+                  <td>pdf-parse v2, Keyword RAG</td>
+                  <td>Resume skill parsing &amp; cited mentor chat</td>
+                </tr>
+                <tr>
+                  <td>Testing / Ops</td>
+                  <td>Vitest, Supertest, Docker</td>
+                  <td>40 automated tests &amp; container deploy</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 8. DATA FLOW / DFD LEVEL 0 -->
+        <section class="card dfd-card">
+          <div class="card-header">8. Data Flow / DFD Level 0</div>
+          <div class="card-body" style="padding: 6px 8px 4px 8px; display: flex; flex-direction: column; justify-content: space-between;">
+            <svg width="535" height="142" viewBox="0 0 535 142" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <marker id="darr" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+                  <polygon points="0 0, 6 3, 0 6" fill="#16426E" />
+                </marker>
+              </defs>
+
+              <!-- Left Entity -->
+              <rect x="6" y="30" width="102" height="50" rx="6" fill="#F8FBFE" stroke="#4F7FA8" stroke-width="1.5" />
+              <text x="57" y="52" text-anchor="middle" font-size="11.5" font-weight="700" fill="#16426E">Student /</text>
+              <text x="57" y="67" text-anchor="middle" font-size="11.5" font-weight="700" fill="#16426E">Admin User</text>
+
+              <!-- Center Circle -->
+              <circle cx="268" cy="54" r="44" fill="#E4EFF9" stroke="#16426E" stroke-width="1.8" />
+              <text x="268" y="50" text-anchor="middle" font-size="12.5" font-weight="700" fill="#16426E">SkillPath AI</text>
+              <text x="268" y="66" text-anchor="middle" font-size="11.5" font-weight="700" fill="#16426E">System</text>
+
+              <!-- Right Entity -->
+              <rect x="424" y="30" width="105" height="50" rx="6" fill="#F8FBFE" stroke="#4F7FA8" stroke-width="1.5" />
+              <text x="476" y="49" text-anchor="middle" font-size="11" font-weight="700" fill="#16426E">ML Service</text>
+              <text x="476" y="63" text-anchor="middle" font-size="9.5" fill="#334155">(FastAPI /</text>
+              <text x="476" y="75" text-anchor="middle" font-size="9.5" fill="#334155">Rule Fallback)</text>
+
+              <!-- Left -> Center Arrows -->
+              <line x1="108" y1="44" x2="222" y2="44" stroke="#16426E" stroke-width="1.4" marker-end="url(#darr)" />
+              <text x="164" y="21" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1E293B">Requests</text>
+              <text x="164" y="32" text-anchor="middle" font-size="8.6" fill="#475569">(Resume, Quizzes, Docs)</text>
+
+              <line x1="222" y1="66" x2="108" y2="66" stroke="#16426E" stroke-width="1.4" marker-end="url(#darr)" />
+              <text x="164" y="79" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1E293B">Insights</text>
+              <text x="164" y="90" text-anchor="middle" font-size="8.6" fill="#475569">(Gaps, Plan, Citations)</text>
+
+              <!-- Center <-> Right Arrows -->
+              <line x1="313" y1="44" x2="422" y2="44" stroke="#16426E" stroke-width="1.4" marker-end="url(#darr)" />
+              <text x="368" y="34" text-anchor="middle" font-size="9.2" font-weight="700" fill="#1E293B">Features Payload</text>
+
+              <line x1="422" y1="66" x2="313" y2="66" stroke="#16426E" stroke-width="1.4" marker-end="url(#darr)" />
+              <text x="368" y="80" text-anchor="middle" font-size="9.2" font-weight="700" fill="#1E293B">Predictions / Score</text>
+
+              <!-- Database Cylinder at Bottom -->
+              <line x1="256" y1="98" x2="256" y2="112" stroke="#16426E" stroke-width="1.4" marker-end="url(#darr)" />
+              <line x1="280" y1="112" x2="280" y2="98" stroke="#16426E" stroke-width="1.4" marker-end="url(#darr)" />
+              <rect x="190" y="114" width="156" height="23" rx="10" fill="#EFF6FD" stroke="#4F7FA8" stroke-width="1.4" />
+              <text x="268" y="129" text-anchor="middle" font-size="10" font-weight="700" fill="#16426E">MongoDB (Profiles, Plans, Logs)</text>
+            </svg>
+            <div class="caption">Fig. 2 Data Flow Diagram (DFD – Level 0)</div>
+          </div>
+        </section>
+
+        <!-- 9. EVALUATION PLAN -->
+        <section class="card eval-card">
+          <div class="card-header">9. Evaluation Plan</div>
+          <div class="card-body" style="padding: 7px 9px; display: flex; flex-direction: column; justify-content: space-between;">
+            <div class="eval-top">
+              <table class="eval-table">
+                <thead>
+                  <tr>
+                    <th>Metric</th>
+                    <th>Description</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Assessment Score</td>
+                    <td>Difficulty-weighted accuracy (1/2/3)</td>
+                  </tr>
+                  <tr>
+                    <td>Gap Closure</td>
+                    <td>Reduction in High/Medium deficits</td>
+                  </tr>
+                  <tr>
+                    <td>Study Sync</td>
+                    <td>Task completion &amp; +25 XP sync rate</td>
+                  </tr>
+                  <tr>
+                    <td>Interview Rubric</td>
+                    <td>Keyword &amp; code test pass evaluation</td>
+                  </tr>
+                  <tr>
+                    <td>Test Coverage</td>
+                    <td>40/40 automated Vitest suite passes</td>
+                  </tr>
+                </tbody>
+              </table>
+
+              <!-- Chart (a) -->
+              <svg width="218" height="142" viewBox="0 0 218 142" xmlns="http://www.w3.org/2000/svg">
+                <rect x="2" y="2" width="214" height="138" rx="5" fill="#FAFBFD" stroke="#D1DFEC" />
+                <text x="110" y="18" text-anchor="middle" font-size="10.2" font-weight="700" fill="#16426E">(a) Readiness Score Trend</text>
+                <text x="110" y="30" text-anchor="middle" font-size="8.8" fill="#475569">(Across Iterative Feedback Loops)</text>
+                <line x1="32" y1="38" x2="32" y2="118" stroke="#334155" stroke-width="1.4" />
+                <line x1="32" y1="118" x2="198" y2="118" stroke="#334155" stroke-width="1.4" />
+                <polyline points="42,102 78,88 114,72 150,58 186,44" fill="none" stroke="#16426E" stroke-width="2.2" />
+                <circle cx="42" cy="102" r="3" fill="#16426E" />
+                <circle cx="78" cy="88" r="3" fill="#16426E" />
+                <circle cx="114" cy="72" r="3" fill="#16426E" />
+                <circle cx="150" cy="58" r="3" fill="#16426E" />
+                <circle cx="186" cy="44" r="3" fill="#10A574" />
+                <text x="16" y="82" text-anchor="middle" font-size="9" fill="#334155" transform="rotate(-90 16 82)">Score (%)</text>
+                <text x="115" y="132" text-anchor="middle" font-size="9" fill="#334155">Assessments &amp; Tasks</text>
+              </svg>
+            </div>
+
+            <div class="eval-bottom-charts">
+              <!-- Chart (b) -->
+              <svg width="262" height="148" viewBox="0 0 262 148" xmlns="http://www.w3.org/2000/svg">
+                <rect x="2" y="2" width="258" height="144" rx="5" fill="#FAFBFD" stroke="#D1DFEC" />
+                <text x="132" y="18" text-anchor="middle" font-size="10" font-weight="700" fill="#16426E">(b) Tests per Module (40/40 Passed)</text>
+                <line x1="36" y1="32" x2="36" y2="122" stroke="#334155" stroke-width="1.4" />
+                <line x1="36" y1="122" x2="246" y2="122" stroke="#334155" stroke-width="1.4" />
+                <rect x="48" y="88" width="22" height="34" fill="#4F7FA8" rx="2" />
+                <text x="59" y="84" text-anchor="middle" font-size="8" font-weight="700" fill="#16426E">5</text>
+                <rect x="82" y="88" width="22" height="34" fill="#16426E" rx="2" />
+                <text x="93" y="84" text-anchor="middle" font-size="8" font-weight="700" fill="#16426E">5</text>
+                <rect x="116" y="74" width="22" height="48" fill="#10A574" rx="2" />
+                <text x="127" y="70" text-anchor="middle" font-size="8" font-weight="700" fill="#047857">7</text>
+                <rect x="150" y="42" width="22" height="80" fill="#1D4ED8" rx="2" />
+                <text x="161" y="38" text-anchor="middle" font-size="8" font-weight="700" fill="#1D4ED8">12</text>
+                <rect x="184" y="81" width="22" height="41" fill="#0F766E" rx="2" />
+                <text x="195" y="77" text-anchor="middle" font-size="8" font-weight="700" fill="#0F766E">6</text>
+                <rect x="218" y="100" width="22" height="22" fill="#D97706" rx="2" />
+                <text x="229" y="96" text-anchor="middle" font-size="8" font-weight="700" fill="#B45309">3</text>
+                <text x="59" y="133" text-anchor="middle" font-size="7.8" fill="#334155">Twin</text>
+                <text x="93" y="133" text-anchor="middle" font-size="7.8" fill="#334155">Quiz</text>
+                <text x="127" y="133" text-anchor="middle" font-size="7.8" fill="#334155">Plan</text>
+                <text x="161" y="133" text-anchor="middle" font-size="7.8" fill="#334155">Bank</text>
+                <text x="195" y="133" text-anchor="middle" font-size="7.8" fill="#334155">Intv</text>
+                <text x="229" y="133" text-anchor="middle" font-size="7.8" fill="#334155">RAG</text>
+                <text x="18" y="80" text-anchor="middle" font-size="9" fill="#334155" transform="rotate(-90 18 80)">Tests</text>
+              </svg>
+
+              <!-- Chart (c) -->
+              <svg width="262" height="148" viewBox="0 0 262 148" xmlns="http://www.w3.org/2000/svg">
+                <rect x="2" y="2" width="258" height="144" rx="5" fill="#FAFBFD" stroke="#D1DFEC" />
+                <text x="132" y="18" text-anchor="middle" font-size="10.2" font-weight="700" fill="#16426E">(c) Source Evidence Weighting</text>
+                <line x1="36" y1="32" x2="36" y2="122" stroke="#334155" stroke-width="1.4" />
+                <line x1="36" y1="122" x2="246" y2="122" stroke="#334155" stroke-width="1.4" />
+                <rect x="52" y="42" width="38" height="80" fill="#10A574" rx="2" />
+                <text x="71" y="38" text-anchor="middle" font-size="8.5" font-weight="700" fill="#10A574">1.0</text>
+                <rect x="114" y="82" width="38" height="40" fill="#F59E0B" rx="2" />
+                <text x="133" y="78" text-anchor="middle" font-size="8.5" font-weight="700" fill="#B45309">0.5</text>
+                <rect x="176" y="98" width="38" height="24" fill="#64748B" rx="2" />
+                <text x="195" y="94" text-anchor="middle" font-size="8.5" font-weight="700" fill="#475569">0.3</text>
+                <text x="71" y="135" text-anchor="middle" font-size="8" fill="#334155">Assessment</text>
+                <text x="133" y="135" text-anchor="middle" font-size="8" fill="#334155">Self-Decl.</text>
+                <text x="195" y="135" text-anchor="middle" font-size="8" fill="#334155">Resume</text>
+                <text x="18" y="80" text-anchor="middle" font-size="9" fill="#334155" transform="rotate(-90 18 80)">Weight</text>
+              </svg>
+            </div>
+          </div>
+        </section>
+
+        <!-- 10 & 11 SIDE BY SIDE -->
+        <div class="bottom-right-split">
+          <!-- 10. EXPECTED OUTCOMES -->
+          <section class="card">
+            <div class="card-header">10. Expected Outcomes</div>
+            <div class="card-body">
+              <ul class="bullet-items">
+                <li>Unified platform for skill-gap diagnosis and adaptive learning.</li>
+                <li>Accurate readiness prediction weighted by verified evidence.</li>
+                <li>Closed-loop remediation &amp; XP sync across study and quiz modules.</li>
+                <li>Actionable analytics, alumni mentorship &amp; proctoring oversight.</li>
+              </ul>
+            </div>
+          </section>
+
+          <!-- 11. FUTURE SCOPE -->
+          <section class="card">
+            <div class="card-header">11. Future Scope</div>
+            <div class="card-body">
+              <ul class="bullet-items">
+                <li>Live WebRTC video mock interviews with speech-to-text feedback.</li>
+                <li>Vector embeddings &amp; LLM synthesis for deeper RAG mentoring.</li>
+                <li>Integration with live job &amp; internship portals for role matching.</li>
+                <li>Cross-platform mobile app with daily study streak notifications.</li>
+              </ul>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

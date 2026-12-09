@@ -1,0 +1,12 @@
+import express from 'express';
+import { protect } from '../middleware/auth.js';
+import { generatePlan, getCurrentPlan, getCalendar, getPlanById, updateTask, regeneratePlan, updatePreferences } from '../controllers/studyPlannerController.js';
+const router = express.Router();
+router.post('/generate', protect, generatePlan);
+router.get('/current', protect, getCurrentPlan);
+router.get('/calendar', protect, getCalendar);
+router.get('/:planId', protect, getPlanById);
+router.post('/regenerate', protect, regeneratePlan);
+router.patch('/preferences', protect, updatePreferences);
+router.patch('/tasks/:taskId', protect, updateTask);
+export default router;

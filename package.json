@@ -1,0 +1,12 @@
+{
+  "name": "skillpath-ai-monorepo",
+  "version": "1.0.0",
+  "description": "SkillPath AI - AI-Powered Personalized Learning & Career Skill-Gap Prediction",
+  "private": true,
+  "scripts": {
+    "dev:backend": "npm --prefix backend run dev",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "build:frontend": "npm --prefix frontend run build",
+    "test:backend": "npm --prefix backend test"
+  }
+}
