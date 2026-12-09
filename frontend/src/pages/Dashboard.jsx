@@ -7,7 +7,6 @@ import { motion } from 'framer-motion';
 import { ResponsiveContainer, AreaChart, Area, XAxis, YAxis, Tooltip as RechartsTooltip } from 'recharts';
 import { useNavigate } from 'react-router-dom';
 import SkillGraph from '../components/career/SkillGraph';
-import CareerTwinCard from '../components/career/CareerTwinCard';
 import { API_URL } from '../config/api.js';
 const CountUp = ({ to, duration = 2 }) => {
     const [count, setCount] = useState(0);
@@ -111,7 +110,7 @@ export default function Dashboard() {
               Welcome back, {user?.firstName || user?.name?.split(' ')[0] || 'Aarav'}
             </motion.h1>
             <motion.p initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }} className="text-muted font-medium text-lg mb-6">
-              Your digital Career Twin is tracking {graphData.nodes.length || 9} skills against <strong className="text-forest">{target?.roleName || 'Full Stack Developer'}</strong>.
+              Tracking {graphData.nodes.length || 9} skills against <strong className="text-forest">{target?.roleName || 'Full Stack Developer'}</strong>.
             </motion.p>
             
             <div className="flex flex-wrap items-center gap-4">
@@ -144,9 +143,6 @@ export default function Dashboard() {
 
         </div>
       </div>
-
-      {/* Career Twin Synthesis Card */}
-      {careerTwinData && (<CareerTwinCard twin={careerTwinData.twin} roleTitle={target?.roleName || undefined} companyName={target?.companyName || undefined} projects={careerTwinData.projects}/>)}
 
       {/* Interactive Visual Skill Graph */}
       <SkillGraph nodes={graphData.nodes} edges={graphData.edges} roleTitle={graphData.roleTitle || target?.roleName || undefined}/>
@@ -292,10 +288,10 @@ export default function Dashboard() {
               </div>
               <div className="w-[calc(100%-3rem)] md:w-[calc(50%-2.5rem)] bg-cream p-4 rounded-2xl border border-sage shadow-sm">
                 <div className="flex items-center justify-between mb-1">
-                  <span className="font-bold text-forest-dark text-sm">Career Twin Synthesized</span>
+                  <span className="font-bold text-forest-dark text-sm">Skill Profile Updated</span>
                   <span className="text-xs font-bold text-muted">Today</span>
                 </div>
-                <p className="text-xs text-muted font-medium">Digital replica updated to 74% readiness.</p>
+                <p className="text-xs text-muted font-medium">Readiness score synchronized at {readinessScore}%.</p>
               </div>
             </motion.div>
             
