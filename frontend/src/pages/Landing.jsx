@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { Brain, Target, Users, BookOpen, ChevronRight, Activity, Compass, Zap, TrendingUp, Shield, Bot, ArrowRight, Star, CheckCircle2 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { motion } from 'framer-motion';
+import SkillPathCanvas from '../components/three/SkillPathCanvas';
 const FEATURES = [
     {
         icon: Brain,
@@ -53,10 +54,11 @@ export default function Landing() {
       {/* Hero Section */}
       <section className="relative min-h-[90vh] flex flex-col items-center justify-center text-center px-6 py-24 overflow-hidden">
         
-        {/* Background decoration */}
+        {/* Background decoration + Three.js 3D Skill Constellation */}
         <div className="absolute inset-0 pointer-events-none overflow-hidden">
           <div className="absolute -top-32 -left-32 w-[500px] h-[500px] bg-sage/20 rounded-full blur-3xl opacity-60"/>
           <div className="absolute -bottom-32 -right-32 w-[400px] h-[400px] bg-gold/10 rounded-full blur-3xl opacity-40"/>
+          <SkillPathCanvas variant="hero" className="absolute inset-0 w-full h-full opacity-90"/>
         </div>
 
         <div className="relative z-10 max-w-5xl mx-auto">

@@ -4,6 +4,7 @@ import axios from 'axios';
 import { useAuth } from '../context/AuthContext';
 import { motion } from 'framer-motion';
 import { Compass, ArrowRight, Zap, GraduationCap, ShieldCheck } from 'lucide-react';
+import SkillPathCanvas from '../components/three/SkillPathCanvas';
 import { API_URL } from '../config/api.js';
 const Login = () => {
     const [email, setEmail] = useState('');
@@ -38,7 +39,8 @@ const Login = () => {
       
       {/* Left Branding / Creative Side */}
       <div className="hidden md:flex md:w-1/2 lg:w-7/12 bg-forest text-cream p-12 lg:p-20 flex-col relative overflow-hidden justify-center shadow-[20px_0_40px_rgba(0,0,0,0.1)] z-10 rounded-r-[3rem] lg:rounded-r-[5rem]">
-        {/* Animated organic shapes */}
+        {/* Three.js 3D Skill Constellation + Animated organic shapes */}
+        <SkillPathCanvas variant="dark" className="absolute inset-0 w-full h-full opacity-85"/>
         <motion.div animate={{ rotate: 360 }} transition={{ duration: 150, repeat: Infinity, ease: "linear" }} className="absolute -top-64 -left-64 w-[800px] h-[800px] bg-forest-dark/30 rounded-full blur-3xl opacity-50 pointer-events-none"/>
         <motion.div animate={{ y: [0, -30, 0], x: [0, 20, 0] }} transition={{ duration: 15, repeat: Infinity, ease: "easeInOut" }} className="absolute bottom-20 -right-20 w-[600px] h-[600px] bg-sage/10 rounded-full blur-3xl opacity-60 pointer-events-none"/>
         
