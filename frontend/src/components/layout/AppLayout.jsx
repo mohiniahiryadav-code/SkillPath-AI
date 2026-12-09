@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import { useCareerTarget } from '../../context/CareerContext';
+import { prefetchRoute, prefetchCoreRoutes } from '../../utils/routePrefetch';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   LayoutDashboard, Target, Map, Video, FileCheck, Users, User,
@@ -32,6 +33,10 @@ const AppLayout = ({ children }) => {
       setIsDark(true);
     }
   };
+
+  useEffect(() => {
+    prefetchCoreRoutes();
+  }, []);
 
   useEffect(() => {
     const onKeyDown = (e) => {
@@ -187,6 +192,9 @@ const AppLayout = ({ children }) => {
                     <NavLink
                       key={item.name}
                       to={item.path}
+                      onMouseEnter={() => prefetchRoute(item.path)}
+                      onFocus={() => prefetchRoute(item.path)}
+                      onTouchStart={() => prefetchRoute(item.path)}
                       onClick={() => setSidebarOpen(false)}
                       className={`flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13.5px] transition-all relative group ${
                         isActive
