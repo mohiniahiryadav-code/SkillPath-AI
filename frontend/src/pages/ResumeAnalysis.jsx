@@ -1,17 +1,43 @@
-import { useState, useRef } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import axios from 'axios';
-import { Upload, FileText, CheckCircle2, AlertTriangle, Shield, Zap, ArrowRight, RefreshCw, X } from 'lucide-react';
+import { Upload, FileText, CheckCircle2, AlertTriangle, Shield, Zap, ArrowRight, RefreshCw, X, Target } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
 import { API_URL } from '../config/api.js';
 export default function ResumeAnalysis() {
     const [file, setFile] = useState(null);
     const [loading, setLoading] = useState(false);
+    const [initialLoading, setInitialLoading] = useState(true);
     const [result, setResult] = useState(null);
     const [error, setError] = useState(null);
     const [dragging, setDragging] = useState(false);
     const inputRef = useRef(null);
     const navigate = useNavigate();
+
+    useEffect(() => {
+        let mounted = true;
+        const loadLatestResume = async () => {
+            try {
+                const token = localStorage.getItem('token');
+                const res = await axios.get(`${API_URL}/resume/latest`, {
+                    headers: { Authorization: `Bearer ${token}` }
+                });
+                const data = res.data?.data;
+                if (mounted && data?.extractedSkills?.length > 0) {
+                    setResult(data);
+                }
+            }
+            catch {
+                // Ignore if no prior resume skills
+            }
+            finally {
+                if (mounted)
+                    setInitialLoading(false);
+            }
+        };
+        loadLatestResume();
+        return () => { mounted = false; };
+    }, []);
     const handleFileSelect = (selectedFile) => {
         if (selectedFile.type !== 'application/pdf') {
             setError('Please upload a PDF file only.');
@@ -75,7 +101,9 @@ export default function ResumeAnalysis() {
       </div>
 
       {/* Upload Zone */}
-      {!result && (<div onDragOver={(e) => { e.preventDefault(); setDragging(true); }} onDragLeave={() => setDragging(false)} onDrop={handleDrop} onClick={() => !file && inputRef.current?.click()} className={`bg-white rounded-3xl border-2 border-dashed transition-all cursor-pointer shadow-sm relative
+      {initialLoading ? (<div className="flex h-48 items-center justify-center bg-white rounded-3xl border border-sage/30">
+          <div className="w-8 h-8 border-3 border-forest/20 border-t-forest rounded-full animate-spin"/>
+        </div>) : !result && (<div onDragOver={(e) => { e.preventDefault(); setDragging(true); }} onDragLeave={() => setDragging(false)} onDrop={handleDrop} onClick={() => !file && inputRef.current?.click()} className={`bg-white rounded-3xl border-2 border-dashed transition-all cursor-pointer shadow-sm relative
             ${dragging ? 'border-forest bg-sage/5 scale-[1.01]' : 'border-sage/40 hover:border-forest/60 hover:bg-cream/30'}
             ${file ? 'cursor-default' : ''}`}>
           <input ref={inputRef} type="file" accept="application/pdf" onChange={handleFileChange} className="hidden"/>
@@ -174,15 +202,18 @@ export default function ResumeAnalysis() {
             </div>
 
             {/* Action Buttons */}
-            <div className="flex flex-col sm:flex-row gap-3">
-              <button onClick={() => navigate('/profile')} className="flex-1 flex items-center justify-center gap-2 bg-forest text-cream font-bold py-3.5 rounded-2xl hover:bg-forest-dark transition shadow-md">
-                View Skill Profile <ArrowRight size={16}/>
+            <div className="flex flex-col sm:flex-row flex-wrap gap-3">
+              <button onClick={() => navigate('/skill-gaps')} className="flex-1 flex items-center justify-center gap-2 bg-forest text-cream font-bold py-3.5 px-4 rounded-2xl hover:bg-forest-dark transition shadow-md">
+                <Target size={16}/> View Skill Gaps <ArrowRight size={16}/>
               </button>
-              <button onClick={() => navigate('/assessment')} className="flex-1 flex items-center justify-center gap-2 bg-cream border border-sage/40 text-forest font-bold py-3.5 rounded-2xl hover:bg-sage/10 transition">
+              <button onClick={() => navigate('/assessment')} className="flex-1 flex items-center justify-center gap-2 bg-cream border border-sage/40 text-forest font-bold py-3.5 px-4 rounded-2xl hover:bg-sage/10 transition">
                 Verify via Assessment <Zap size={16} className="text-gold"/>
               </button>
+              <button onClick={() => navigate('/profile')} className="sm:w-auto flex items-center justify-center gap-2 bg-white border border-sage/40 text-forest font-bold py-3.5 px-4 rounded-2xl hover:bg-cream transition text-sm">
+                Skill Profile
+              </button>
               <button onClick={() => { setFile(null); setResult(null); setError(null); }} className="sm:w-auto flex items-center justify-center gap-2 text-muted hover:text-forest font-bold py-3.5 px-5 rounded-2xl bg-cream border border-sage/30 transition text-sm">
-                <RefreshCw size={15}/> Scan Again
+                <RefreshCw size={15}/> Scan New Resume
               </button>
             </div>
           </motion.div>)}

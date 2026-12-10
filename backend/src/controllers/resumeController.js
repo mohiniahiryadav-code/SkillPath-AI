@@ -3,6 +3,7 @@ import StudentProfile from '../models/StudentProfile.js';
 import Skill from '../models/Skill.js';
 import { ErrorResponse } from '../utils/errorResponse.js';
 import { parsePdfBuffer } from '../utils/pdfParser.js';
+import { performSkillGapCalculation } from './analysisController.js';
 
 const EXTRA_RESUME_ALIASES = {
     'c++': ['c++', 'cpp'],
@@ -113,11 +114,47 @@ export const analyzeResume = async (req, res, next) => {
         if (addedCount > 0) {
             await profile.save();
         }
+        // Keep Skill-Gap Analysis & Career Twin synchronized with newly extracted resume skills
+        let gapUpdated = false;
+        if (profile.targetRole) {
+            await performSkillGapCalculation(profile._id);
+            gapUpdated = true;
+        }
         res.status(200).json({
             success: true,
             data: {
-                message: `Extracted ${extractedSkills.length} skills. Added ${addedCount} new unverified skills to profile.`,
-                extractedSkills
+                message: `Extracted ${extractedSkills.length} skills. Added ${addedCount} new unverified skills to profile.${gapUpdated ? ' Skill gap analysis updated.' : ''}`,
+                extractedSkills,
+                gapUpdated
+            }
+        });
+    }
+    catch (error) {
+        next(error);
+    }
+};
+
+export const getLatestResumeSkills = async (req, res, next) => {
+    try {
+        const userId = req.user.id;
+        const profile = await StudentProfile.findOne({ userId }).populate('skills.skillId');
+        if (!profile) {
+            return res.status(200).json({ success: true, data: { extractedSkills: [] } });
+        }
+        const extractedSkills = (profile.skills || [])
+            .filter((s) => s.source === 'RESUME' && s.skillId)
+            .map((s) => ({
+            skillId: s.skillId._id,
+            name: s.skillId.name,
+            category: s.skillId.category
+        }));
+        res.status(200).json({
+            success: true,
+            data: {
+                extractedSkills,
+                message: extractedSkills.length > 0
+                    ? `Showing ${extractedSkills.length} previously extracted resume skill(s) on your profile.`
+                    : ''
             }
         });
     }

@@ -242,9 +242,15 @@ export const getLatestAnalysis = async (req, res, next) => {
         if (!profile) {
             return res.status(200).json({ success: true, data: null });
         }
-        const analysis = await SkillGapAnalysis.findOne({ studentId: profile._id })
+        let analysis = await SkillGapAnalysis.findOne({ studentId: profile._id })
             .populate('roleId')
             .sort({ createdAt: -1 });
+        if (!analysis && profile.targetRole) {
+            const calculated = await performSkillGapCalculation(profile._id);
+            if (calculated?.analysis) {
+                analysis = await SkillGapAnalysis.findById(calculated.analysis._id).populate('roleId');
+            }
+        }
         const analysisObj = analysis ? analysis.toObject() : null;
         if (analysisObj) {
             analysisObj.targetCompany = profile.targetCompany;
