@@ -40,10 +40,19 @@ const CountUp = ({ to, duration = 1.4 }) => {
 export default function Dashboard() {
   const { user } = useAuth();
   const { target } = useCareerTarget();
-  const [analysis, setAnalysis] = useState(null);
-  const [analyticsData, setAnalyticsData] = useState(null);
-  const [graphData, setGraphData] = useState({ nodes: [], edges: [] });
-  const [loading, setLoading] = useState(true);
+  const cacheKey = `skillpath_dash_${user?._id || user?.id || 'me'}`;
+  const initialSnap = useMemo(() => {
+    try {
+      const raw = sessionStorage.getItem(cacheKey);
+      return raw ? JSON.parse(raw) : null;
+    } catch {
+      return null;
+    }
+  }, [cacheKey]);
+  const [analysis, setAnalysis] = useState(() => initialSnap?.analysis || null);
+  const [analyticsData, setAnalyticsData] = useState(() => initialSnap?.analyticsData || null);
+  const [graphData, setGraphData] = useState(() => initialSnap?.graphData || { nodes: [], edges: [] });
+  const [loading, setLoading] = useState(!initialSnap);
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -57,14 +66,27 @@ export default function Dashboard() {
           axios.get(`${API_URL}/analysis/skill-graph`, { headers }).catch(() => ({ data: { data: null } })),
         ]);
 
-        if (analysisRes?.data?.data) setAnalysis(analysisRes.data.data);
-        if (analyticsRes?.data?.data) setAnalyticsData(analyticsRes.data.data);
-        if (graphRes?.data?.data) {
-          setGraphData({
-            nodes: graphRes.data.data.nodes || [],
-            edges: graphRes.data.data.edges || [],
-            roleTitle: graphRes.data.data.roleTitle,
-          });
+        const nextAnalysis = analysisRes?.data?.data || null;
+        const nextAnalytics = analyticsRes?.data?.data || null;
+        const nextGraph = graphRes?.data?.data
+          ? {
+              nodes: graphRes.data.data.nodes || [],
+              edges: graphRes.data.data.edges || [],
+              roleTitle: graphRes.data.data.roleTitle,
+            }
+          : { nodes: [], edges: [] };
+
+        if (nextAnalysis) setAnalysis(nextAnalysis);
+        if (nextAnalytics) setAnalyticsData(nextAnalytics);
+        if (graphRes?.data?.data) setGraphData(nextGraph);
+
+        try {
+          sessionStorage.setItem(
+            cacheKey,
+            JSON.stringify({ analysis: nextAnalysis, analyticsData: nextAnalytics, graphData: nextGraph })
+          );
+        } catch {
+          // ignore storage quota
         }
       } catch (err) {
         console.error(err);
@@ -73,7 +95,7 @@ export default function Dashboard() {
       }
     };
     fetchDashboard();
-  }, []);
+  }, [cacheKey]);
 
   const gaps = analysis?.gaps || [];
   const readinessScore = analysis?.readinessScore ?? analyticsData?.currentReadiness ?? 0;

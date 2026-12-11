@@ -8,8 +8,21 @@ const AuthContext = createContext({
     logout: () => { },
 });
 export const AuthProvider = ({ children }) => {
-    const [user, setUser] = useState(null);
-    const [loading, setLoading] = useState(true);
+    const [user, setUser] = useState(() => {
+        try {
+            const token = localStorage.getItem('token');
+            const cached = localStorage.getItem('skillpath_user');
+            return token && cached ? JSON.parse(cached) : null;
+        }
+        catch {
+            return null;
+        }
+    });
+    const [loading, setLoading] = useState(() => {
+        const token = localStorage.getItem('token');
+        const cached = localStorage.getItem('skillpath_user');
+        return Boolean(token && !cached);
+    });
     useEffect(() => {
         const token = localStorage.getItem('token');
         if (token) {
@@ -17,23 +30,40 @@ export const AuthProvider = ({ children }) => {
                 headers: { Authorization: `Bearer ${token}` }
             }).then((res) => {
                 setUser(res.data.data);
-            }).catch(() => {
-                localStorage.removeItem('token');
-                setUser(null);
+                try {
+                    localStorage.setItem('skillpath_user', JSON.stringify(res.data.data));
+                }
+                catch { /* ignore quota */ }
+            }).catch((err) => {
+                if (err.response?.status === 401 || !localStorage.getItem('skillpath_user')) {
+                    localStorage.removeItem('token');
+                    localStorage.removeItem('skillpath_user');
+                    setUser(null);
+                }
             }).finally(() => {
                 setLoading(false);
             });
         }
         else {
+            localStorage.removeItem('skillpath_user');
             setLoading(false);
         }
     }, []);
     const login = (token, userData) => {
         localStorage.setItem('token', token);
+        try {
+            localStorage.setItem('skillpath_user', JSON.stringify(userData));
+        }
+        catch { /* ignore quota */ }
         setUser(userData);
     };
     const logout = () => {
         localStorage.removeItem('token');
+        localStorage.removeItem('skillpath_user');
+        try {
+            sessionStorage.clear();
+        }
+        catch { /* ignore */ }
         setUser(null);
     };
     return (<AuthContext.Provider value={{ user, loading, login, logout }}>

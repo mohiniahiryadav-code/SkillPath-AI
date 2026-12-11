@@ -7,6 +7,8 @@ import {
   Compass, TrendingUp, Shield, Bot, ArrowRight, CheckCircle2, Layers
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
+import { API_URL } from '../config/api.js';
+import { prefetchRoute } from '../utils/routePrefetch';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -98,6 +100,16 @@ export default function Landing() {
     }, rootRef);
 
     return () => ctx.revert();
+  }, []);
+
+  useEffect(() => {
+    const healthUrl = `${API_URL.replace(/\/api$/, '')}/health`;
+    fetch(healthUrl, { mode: 'cors' }).catch(() => {});
+    const t = setTimeout(() => {
+      prefetchRoute('/login');
+      prefetchRoute('/dashboard');
+    }, 800);
+    return () => clearTimeout(t);
   }, []);
 
   return (

@@ -1,19 +1,36 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, lazy, Suspense } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import axios from 'axios';
 import { useAuth } from '../context/AuthContext';
 import { motion } from 'framer-motion';
-import { Compass, ArrowRight, Zap, GraduationCap, ShieldCheck } from 'lucide-react';
-import SkillPathCanvas from '../components/three/SkillPathCanvas';
+import { Compass, ArrowRight, Zap, GraduationCap, ShieldCheck, Loader2 } from 'lucide-react';
 import { API_URL } from '../config/api.js';
+import { prefetchRoute } from '../utils/routePrefetch';
+
+const SkillPathCanvas = lazy(() => import('../components/three/SkillPathCanvas'));
+
 const Login = () => {
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
     const [error, setError] = useState('');
+    const [submitting, setSubmitting] = useState(false);
+    const [slowServer, setSlowServer] = useState(false);
     const { login } = useAuth();
     const navigate = useNavigate();
+
+    useEffect(() => {
+        // Warm up Render backend and prefetch Dashboard bundle while user is on Login
+        const healthUrl = `${API_URL.replace(/\/api$/, '')}/health`;
+        fetch(healthUrl, { mode: 'cors' }).catch(() => {});
+        prefetchRoute('/dashboard');
+    }, []);
+
     const performLogin = async (loginEmail, loginPassword) => {
+        if (submitting) return;
         setError('');
+        setSubmitting(true);
+        setSlowServer(false);
+        const slowTimer = setTimeout(() => setSlowServer(true), 3000);
         try {
             const res = await axios.post(`${API_URL}/auth/login`, {
                 email: loginEmail,
@@ -30,6 +47,11 @@ const Login = () => {
         catch (err) {
             setError(err.response?.data?.message || 'Login failed. Make sure the backend server is running.');
         }
+        finally {
+            clearTimeout(slowTimer);
+            setSubmitting(false);
+            setSlowServer(false);
+        }
     };
     const handleSubmit = async (e) => {
         e.preventDefault();
@@ -40,7 +62,9 @@ const Login = () => {
       {/* Left Branding / Creative Side */}
       <div className="hidden md:flex md:w-1/2 lg:w-7/12 bg-forest text-cream p-12 lg:p-20 flex-col relative overflow-hidden justify-center shadow-[20px_0_40px_rgba(0,0,0,0.1)] z-10 rounded-r-[3rem] lg:rounded-r-[5rem]">
         {/* Three.js 3D Skill Constellation + Animated organic shapes */}
-        <SkillPathCanvas variant="dark" className="absolute inset-0 w-full h-full opacity-85"/>
+        <Suspense fallback={null}>
+          <SkillPathCanvas variant="dark" className="absolute inset-0 w-full h-full opacity-85"/>
+        </Suspense>
         <motion.div animate={{ rotate: 360 }} transition={{ duration: 150, repeat: Infinity, ease: "linear" }} className="absolute -top-64 -left-64 w-[800px] h-[800px] bg-forest-dark/30 rounded-full blur-3xl opacity-50 pointer-events-none"/>
         <motion.div animate={{ y: [0, -30, 0], x: [0, 20, 0] }} transition={{ duration: 15, repeat: Infinity, ease: "easeInOut" }} className="absolute bottom-20 -right-20 w-[600px] h-[600px] bg-sage/10 rounded-full blur-3xl opacity-60 pointer-events-none"/>
         
@@ -106,8 +130,12 @@ const Login = () => {
               <input type="password" required value={password} onChange={(e) => setPassword(e.target.value)} className="w-full bg-white border-2 border-sage/20 rounded-2xl px-4 py-3.5 focus:ring-4 focus:ring-forest/10 focus:border-forest outline-none transition-all font-medium text-ink placeholder:text-muted/50 shadow-sm" placeholder="••••••••"/>
             </div>
             
-            <button type="submit" className="w-full bg-forest text-cream py-4 rounded-2xl font-bold text-lg hover:bg-forest-dark transition-all shadow-xl shadow-forest/20 flex items-center justify-center gap-2 group mt-2">
-              Sign In <ArrowRight size={20} className="group-hover:translate-x-1 transition-transform"/>
+            <button type="submit" disabled={submitting} className="w-full bg-forest text-cream py-4 rounded-2xl font-bold text-lg hover:bg-forest-dark disabled:opacity-75 disabled:cursor-not-allowed transition-all shadow-xl shadow-forest/20 flex items-center justify-center gap-2 group mt-2">
+              {submitting ? (
+                <><Loader2 size={20} className="animate-spin"/> {slowServer ? 'Waking up server…' : 'Signing in…'}</>
+              ) : (
+                <>Sign In <ArrowRight size={20} className="group-hover:translate-x-1 transition-transform"/></>
+              )}
             </button>
             
             <div className="relative flex items-center justify-center mt-8 mb-6">
@@ -116,18 +144,18 @@ const Login = () => {
             </div>
 
             <div className="grid grid-cols-2 gap-3">
-              <button type="button" onClick={() => {
+              <button type="button" disabled={submitting} onClick={() => {
             setEmail('aarav@abc.edu');
             setPassword('demo123');
             performLogin('aarav@abc.edu', 'demo123');
-        }} className="w-full bg-white border-2 border-sage/20 text-forest py-3 rounded-2xl hover:border-forest hover:bg-forest/5 font-bold flex items-center justify-center gap-2 transition-all shadow-sm">
+        }} className="w-full bg-white border-2 border-sage/20 text-forest py-3 rounded-2xl hover:border-forest hover:bg-forest/5 disabled:opacity-60 font-bold flex items-center justify-center gap-2 transition-all shadow-sm">
                 <GraduationCap size={18} className="text-sage"/> Student
               </button>
-              <button type="button" onClick={() => {
+              <button type="button" disabled={submitting} onClick={() => {
             setEmail('admin@abc.edu');
             setPassword('demo123');
             performLogin('admin@abc.edu', 'demo123');
-        }} className="w-full bg-white border-2 border-sage/20 text-forest py-3 rounded-2xl hover:border-forest hover:bg-forest/5 font-bold flex items-center justify-center gap-2 transition-all shadow-sm">
+        }} className="w-full bg-white border-2 border-sage/20 text-forest py-3 rounded-2xl hover:border-forest hover:bg-forest/5 disabled:opacity-60 font-bold flex items-center justify-center gap-2 transition-all shadow-sm">
                 <ShieldCheck size={18} className="text-coral"/> College
               </button>
             </div>
